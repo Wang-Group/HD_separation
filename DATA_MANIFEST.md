@@ -57,8 +57,9 @@ are not implied to be reproduced by this package.
 
 ## Figures and BO Records
 
-- [Assembled manuscript figures](0-Figures/manuscript/README.md) are editable SVGs
-  with PNG/PDF companions. Panel-level analysis sources are listed there.
+- [Final manuscript exports](0-Figures/manuscript/README.md) are provided in PNG
+  and PDF for Figures 1, 3 and 4, with an editable SVG for Figure 3. Panel-level
+  analysis sources are listed there.
 - [ML reporting map](ml_revision/REPORTING_MAP.md) links SHAP, performance,
   correlations, composition plots and descriptor maps to their plotting scripts.
 - The full six-property SI atlas is retained in

@@ -28,7 +28,7 @@ See the [panel source map](0-Figures/manuscript/README.md) for reproduction.
 
 ### Figure 1: Automated Experimental Platform
 
-[Editable SVG](0-Figures/manuscript/Figure1.svg) | [PDF](0-Figures/manuscript/Figure1.pdf)
+[PNG](0-Figures/manuscript/Figure1.png) | [PDF](0-Figures/manuscript/Figure1.pdf)
 
 ![Figure 1: automated experimental platform](0-Figures/manuscript/Figure1.png)
 
@@ -38,13 +38,15 @@ See the [panel source map](0-Figures/manuscript/README.md) for reproduction.
 
 ![Figure 3: characterization and descriptor analysis](0-Figures/manuscript/Figure3.png)
 
-### Figure 4: BO Performance and Activity/Separation Comparison
+### Figure 4: Bayesian Optimization and Descriptor Projections
 
-[Editable SVG](0-Figures/manuscript/Figure4.svg) | [PDF](0-Figures/manuscript/Figure4.pdf)
+[PNG](0-Figures/manuscript/Figure4.png) | [PDF](0-Figures/manuscript/Figure4.pdf)
 
-Panel D includes experimental mean and SD for both activity and H/D separation.
+Panel A shows the batch fronts, B shows hypervolume improvement, and C shows
+local ICP-weighted descriptor projections. The literature comparison is in
+Supplementary Table 12.
 
-![Figure 4: BO performance and repeatability means](0-Figures/manuscript/Figure4.png)
+![Figure 4: BO batch fronts, hypervolume improvement and local descriptor projections](0-Figures/manuscript/Figure4.png)
 
 ## Machine Learning
 

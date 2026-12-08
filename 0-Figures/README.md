@@ -1,18 +1,18 @@
 # Manuscript Figures and Panel Sources
 
 The assembled manuscript figures are in **[manuscript/](manuscript/README.md)**.
-Use those SVG masters and matching exports, not an individual panel output.
+Use the final PNG or PDF for the complete figure.
 
 | Figure | Content | Editable master | Preview | PDF |
 | --- | --- | --- | --- | --- |
-| 1 | Automated experimental platform | [SVG](manuscript/Figure1.svg) | [PNG](manuscript/Figure1.png) | [PDF](manuscript/Figure1.pdf) |
+| 1 | Automated experimental platform | - | [PNG](manuscript/Figure1.png) | [PDF](manuscript/Figure1.pdf) |
 | 3 | EIS/DRT, H/D SHAP and initial-only global descriptor maps | [SVG](manuscript/Figure3.svg) | [PNG](manuscript/Figure3.png) | [PDF](manuscript/Figure3.pdf) |
-| 4 | BO performance, descriptor overlays and activity/separation mean and SD | [SVG](manuscript/Figure4.svg) | [PNG](manuscript/Figure4.png) | [PDF](manuscript/Figure4.pdf) |
+| 4 | BO batch fronts, hypervolume improvement and local descriptor overlays | - | [PNG](manuscript/Figure4.png) | [PDF](manuscript/Figure4.pdf) |
 
 ## Reproduction Sources
 
 - [LSV extraction](Figure1/revision_figure/README.md): per-curve activity records,
-  statistics and regression tests. The manuscript comparison is Figure 4D.
+  statistics and regression tests.
 - [EIS and DRT](Figure3/README.md): raw-spectrum analysis, fitted curves and panel sources.
 - [BO performance](Figure4/README.md): recorded four-system objectives and plotting notebook.
 - [Machine learning](../ml_revision/README.md): correlation-aware validation,
@@ -21,5 +21,5 @@ Use those SVG masters and matching exports, not an individual panel output.
   numerical source data and reproduction scripts.
 
 `figure_typography.py` and `test_figure_typography.py` provide shared
-superscript/subscript export handling and checks. The complete compositions
-are editable SVG assemblies; panel scripts do not overwrite them automatically.
+superscript/subscript export handling and checks. Panel scripts do not overwrite
+the manuscript figure exports.

@@ -77,15 +77,15 @@ for raw-point and classification regression checks, not alternate published resu
 
 ## Plotting and ML
 
-The activity/separation panel in the assembled manuscript uses experimental
-mean and SD for both axes; see [manuscript panel sources](../../manuscript/README.md).
+The companion activity/separation comparison uses experimental
+mean and SD for both axes; see [comparison source tables](../../manuscript/README.md).
 Its data include the audited same-recipe reference measurements. Display clipping
 does not change the numerical means or SDs. Estimates, limits and unassigned
 results remain distinct from eta10 and do not enter the measured-catalyst frontier.
 
 `plot_figure1b.py` and `figure1b_outputs/` provide the companion comparison with
 screening H/D coefficients and horizontal LSV SD only. They do not regenerate
-the manuscript's two-axis repeatability-mean panel. The shared crossing means
+the comparison with repeatability statistics on both axes. The shared crossing means
 and SDs come from the same per-curve extraction.
 
 The joint experimental summaries are in

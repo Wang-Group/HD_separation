@@ -24,5 +24,5 @@ acquisition-matched electrochemical covariates and their raw-source checks.
 Use that package's commands rather than the acquisition notebook to reproduce
 the reported validation results.
 
-The complete [manuscript figures](../0-Figures/manuscript/README.md) have a
-single set of editable SVG masters and matching PNG/PDF exports.
+The [manuscript figure directory](../0-Figures/manuscript/README.md) contains
+the final PNG/PDF exports for Figures 1, 3 and 4.
