@@ -6,11 +6,15 @@ inputs, outputs and reproduction commands; this is not one installable applicati
 
 ## Publication Entry Points
 
+Use the [Figshare reader guide](FIGSHARE_GUIDE.md) to match archived measurements
+to the paper, including the CAD files, NMR acquisitions and electrode areas.
+
 | Content | Location |
 | --- | --- |
 | Correlation-aware ML, validation, SHAP and correlations | [ml_revision](ml_revision/README.md) |
 | NMR, mass spectrometry and experimental repeatability | [others_revision](others_revision/README.md) |
 | LSV extraction and per-catalyst activity statistics | [LSV analysis](0-Figures/Figure1/revision_figure/README.md) |
+| Local Tafel fits and isotope comparison (Supplementary Figs. 65, 73 and 74) | [Tafel scripts and results](tafel/README.md) |
 | Initial and repeated raw LSV measurements | [LSV_repeat](hd_separation_ml/data_extraction/all_data/LSV_repeat/README.md) |
 | Assembled manuscript figures and panel sources | [Manuscript figures](0-Figures/manuscript/README.md) |
 | Data cohorts and source tables | [Data manifest](DATA_MANIFEST.md) |
