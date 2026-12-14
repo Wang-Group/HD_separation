@@ -5,12 +5,26 @@ import os
 from collections import Counter
 from pathlib import Path
 import unittest
+from unittest.mock import Mock
 import numpy as np
 
-from reproduce import COLUMNS, display_fits, fits, reproduce
+from reproduce import COLUMNS, display_fits, fits, read_curve, reproduce
 
 
 class LocalFits(unittest.TestCase):
+    def test_anchors_and_windows_exclude_positive_rhe_potentials(self):
+        archive = Mock()
+        archive.namelist.return_value = ["1-SI_data/Section 6/LSV/D2O/CoV-test.txt"]
+        # Both sides of zero vs RHE have negative recorded potentials and currents.
+        archive.read.return_value = (
+            b"metadata\nE I\n-0.917 -0.005\n-0.935 -0.005\n-0.939 -0.006\n"
+        )
+        e, j, _, _ = read_curve(archive, "CoV", "D2O")
+        (row,) = fits(e, j, [-5], 0, 10)
+        self.assertAlmostEqual(row[3], 8.2)
+        self.assertEqual(row[6], 2)
+        self.assertAlmostEqual(row[1], 4 / np.log10(6 / 5))
+
     def test_ni_retains_original_anchor_and_halves_abscissa(self):
         i = -np.arange(3.25, 51, 0.25)
         e = -(110 + 120 * np.log10(-i)) / 1000

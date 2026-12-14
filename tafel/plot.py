@@ -182,6 +182,8 @@ def panelplots(number, series):
             ax.set_ylim(45, 268)
         if tall and k == 5:
             ax.set_ylim(150, 310)
+        if tall and k == 7:
+            ax.set_ylim(0, 560)
         x0, y0 = spots[k]
         ia = ax.inset_axes([x0, y0, 0.348, 0.26 if tall and k in (1, 5) else 0.32])
         for j, (x, y) in enumerate(lines[panel]):

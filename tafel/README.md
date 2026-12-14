@@ -33,8 +33,10 @@ Calculate j in mA cm⁻² using 1000 times that column divided by **2 cm² for N
 or **1 cm² for Co, CoMo and CoV**. This is not an area convention for the entire library.
 Do not divide the current densities in the paper's Source Data workbook again.
 
-Keep rows with negative recorded potential. Convert the exported potential
+First convert the exported potential
 to the RHE scale by adding 0.098 + 0.0592 × 14 V; do not apply a second iR correction.
+For S65, S73 and S74, retain only potentials at or below 0 V vs RHE before
+selecting current bins or fitting windows. The raw scans remain unchanged.
 The slope is the ordinary least-squares coefficient of |η| in mV against
 log₁₀(|j| / (mA cm⁻²)). Use the first observation in acquisition order whose current
 rounds to the selected bin (ties to even). Fit all cathodic observations in the

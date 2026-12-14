@@ -70,11 +70,14 @@ def read_curve(archive, metal, medium):
     data = np.loadtxt(io.BytesIO(raw), skiprows=2, usecols=(0, 1))
     if not np.isfinite(data).all():
         raise ValueError(f"Nonfinite data: {name}")
-    e, current = data[data[:, 0] < 0].T
+    e, current = data.T
     # Preserve the conversion order: differences at inclusive window boundaries matter.
+    e_rhe = e + 0.098 + 0.0592 * 14
+    # Select before binning so positive RHE potentials cannot anchor or enter a fit.
+    keep = e_rhe <= 0
     return (
-        e + 0.098 + 0.0592 * 14,
-        1000 * current,
+        e_rhe[keep],
+        1000 * current[keep],
         name,
         hashlib.sha256(raw).hexdigest(),
     )
