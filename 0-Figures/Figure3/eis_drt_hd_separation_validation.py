@@ -30,17 +30,14 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-try:
+def load_solver():
+    """Label-only updates can use the saved fits without loading the solver."""
     with contextlib.redirect_stdout(io.StringIO()):
         import cvxopt
         from pyDRTtools.runs import EIS_object, simple_run
-except ImportError as exc:  # pragma: no cover - environment guard
-    raise SystemExit(
-        "This script requires pyDRTtools and cvxopt. Install them in the "
-        "Python environment used for EIS/DRT refitting."
-    ) from exc
 
-cvxopt.solvers.options["show_progress"] = False
+    cvxopt.solvers.options["show_progress"] = False
+    return EIS_object, simple_run
 
 
 FIG3_DIR = Path(__file__).resolve().parent
@@ -182,6 +179,7 @@ def recover_drt(
     z_re = z_re[order]
     z_im = z_im[order]
 
+    EIS_object, simple_run = load_solver()
     entry = EIS_object(freq, z_re, z_im)
     t0 = time.perf_counter()
     with contextlib.redirect_stdout(io.StringIO()):
@@ -319,7 +317,7 @@ def run_drt_batch(labels: pd.DataFrame, initial_samples: set[str]) -> tuple[pd.D
     return features, distributions
 
 
-def make_correlations(features: pd.DataFrame) -> pd.DataFrame:
+def make_correlations(features: pd.DataFrame, *, include_followup: bool = False) -> pd.DataFrame:
     feature_cols = [
         col
         for col in features.columns
@@ -331,11 +329,10 @@ def make_correlations(features: pd.DataFrame) -> pd.DataFrame:
         }
         and pd.api.types.is_numeric_dtype(features[col])
     ]
-    subsets = {
-        "initial_screening_no_BO": features[
-            features["dataset_subset"].eq("initial_screening_no_BO")
-        ],
-    }
+    subsets = {"initial_screening_no_BO": features[features["dataset_subset"].eq("initial_screening_no_BO")]}
+    if include_followup:
+        key = "digit_suffixed_followup_or_BO"
+        subsets.update({"all_matched": features, key: features[features["dataset_subset"].eq(key)]})
     rows = []
     for subset_name, subset in subsets.items():
         y = subset["separation_coefficient"]
@@ -482,14 +479,16 @@ def plot_drt_panel(features: pd.DataFrame, distributions: pd.DataFrame, subset: 
     plt.close(fig)
 
 
-def plot_tau_correlations(features: pd.DataFrame, distributions: pd.DataFrame) -> None:
+def tau_correlations(
+    features: pd.DataFrame, distributions: pd.DataFrame, *, include_all: bool = False
+) -> pd.DataFrame:
     pivot = distributions.pivot(index="sample", columns="log10_tau_s", values="gamma_ohm")
     meta = features.set_index("sample")[["separation_coefficient", "dataset_subset"]]
     joined = meta.join(pivot, how="inner")
     rows = []
-    for subset_name, subset in {
-        "initial_screening_no_BO": joined[joined["dataset_subset"].eq("initial_screening_no_BO")],
-    }.items():
+    subsets = {"all_matched": joined} if include_all else {}
+    subsets["initial_screening_no_BO"] = joined[joined["dataset_subset"].eq("initial_screening_no_BO")]
+    for subset_name, subset in subsets.items():
         y = subset["separation_coefficient"]
         for col in pivot.columns:
             rows.append(
@@ -500,7 +499,11 @@ def plot_tau_correlations(features: pd.DataFrame, distributions: pd.DataFrame) -
                     "spearman": spearman(subset[col], y),
                 }
             )
-    corr = pd.DataFrame(rows)
+    return pd.DataFrame(rows)
+
+
+def plot_tau_correlations(features: pd.DataFrame, distributions: pd.DataFrame) -> None:
+    corr = tau_correlations(features, distributions)
     corr.to_csv(OUT_DATA / "drt_tau_resolved_correlations.csv", index=False)
 
     fig, ax = plt.subplots(figsize=(6.8, 4.2), constrained_layout=True)

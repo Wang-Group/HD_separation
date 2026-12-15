@@ -133,7 +133,9 @@ def main_shap(phi,pred,metrics,settings,workflow,protocol,arm,scheme,name,title,
     right.set_ylim(left.get_ylim())
     right.xaxis.set_major_locator(MaxNLocator(4))
     right.xaxis.set_major_formatter(FormatStrFormatter('%.0f' if workflow=='eta10' else '%.2f'))
-    inset=left.inset_axes([.53,.12,.45,.35])
+    # Allow clearance between the rank-seven error bar and the prediction label.
+    inset_x=.53 + .006/left.get_position().width if name=='hd_shap_random' else .53
+    inset=left.inset_axes([inset_x,.12,.45,.35])
     inset.scatter(p.y_true,p.y_pred,s=6,color='#edae36',edgecolors='none',alpha=.22,rasterized=True)
     lo,hi=(10,550) if workflow=='eta10' else (min(p.y_true.min(),p.y_pred.min())-.2,max(p.y_true.max(),p.y_pred.max())+.2)
     inset.plot([lo,hi],[lo,hi],'--',color='red',lw=1)

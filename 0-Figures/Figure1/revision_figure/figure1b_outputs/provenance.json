@@ -21,9 +21,9 @@
     "Fe-Ni18",
     "Fe-Ni11"
   ],
-  "HD_policy": "Original HD values only; no newly added HD measurements or HD error bars.",
+  "HD_policy": "Screening and BO coefficients including 19 corrected screening values (HD19); no supplementary H/D repeats or H/D error bars.",
   "LSV_policy": "Crossing eta10 mean and sample SD. If no crossings, average adopted rising/nearest estimates together, explicitly as estimates. Otherwise show furthest scan limit or no-result placeholder.",
-  "grouping_policy": "Pool audited same-recipe individual curves once under ordinary catalyst names. Initial-submission HD means are pooled by their measurement counts.",
+  "grouping_policy": "Pool audited same-recipe individual curves once under ordinary catalyst names. H/D means are pooled by their measurement counts.",
   "no_crossing_policy": "Samples without a usable result shown at 10 mV as open left triangles; display placeholders only. No assigned eta10 or SD.",
   "frontier_policy": "Unclipped eta10 means; rising points, bounds and pure metals excluded. Same-recipe groups treated as ordinary samples.",
   "display_window": [
@@ -48,9 +48,9 @@
     "0-Figures\\Figure1\\revision_figure\\lsv_noise_exceptions.json": "6e95a45f0bb738071c08266d767000abf13139d204fe9373dbd0eabd7f0be2ef",
     "others_revision\\reproducibility_overview\\recipe_evidence.json": "01c70a9a35ef6469561ca240f018b2c1b0acb7548c5f733359ca8f52e5b8cd0d",
     "0-Figures\\Figure1\\revision_figure\\lsv_plot_data.py": "4a7d42a294ec91724d6a994305b511da6e4efd58bfecedbc83c69f713f163c67",
-    "plot_figure1b.py": "6d926a489e37bfb30cb4bfc58ee5140dedea0846f18235fdc8b19c82f9b87082",
+    "plot_figure1b.py": "162c7d90c999a63ea2c14f583728c96423aef4ce0fd17709137a8b1e5193b22f",
     "literature.csv": "80cf24af7aec7ec99cdca125398ee7ca336d7d346b72f97f71f79a10b2b9b8bf",
     "literature_labels.csv": "d487f967588c64a067559af70caf8cf164c950be2ca528b6fc0b46b39b3e2274",
-    "original_HD.csv": "ecbef527a6daf922829fe567a2669a953ad74bcdb851435c7908e541072e3e52"
+    "original_HD.csv": "78ae524744cd655f47344434e481e64ccc36fc0aa52a93d543a3b0dae8b6e692"
   }
 }

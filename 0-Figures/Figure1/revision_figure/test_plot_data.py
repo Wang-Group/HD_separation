@@ -39,6 +39,25 @@ class PlotDataTests(unittest.TestCase):
         unchanged = raw.index.difference(list(ALIASES) + list(ALIASES.values()))
         np.testing.assert_array_equal(hd.loc[unchanged,'original_HD_coefficient'],raw.loc[unchanged,'original_HD_coefficient'])
 
+    def test_corrected_screening_singletons(self):
+        hd = REPO / 'others_revision/HD_repeat_analysis'
+        adopted = pd.read_csv(hd/'data/adopted_coefficients.csv')
+        corrected = adopted.loc[adopted.category.eq('corrected_screening')].set_index('sample')
+        self.assertEqual(len(corrected),19)
+        self.assertTrue(corrected.index.is_unique)
+        self.assertFalse(corrected.initial_value_retained.any())
+        self.assertTrue(corrected.current_S_HD.ne(corrected.initial_S_HD).all())
+        labels = pd.read_excel(REPO/'hd_separation_ml/data_extraction/separation_coefficient.xlsx')
+        labels['sample'] = labels['sample'].str.removesuffix('.json')
+        stats = pd.read_csv(hd/'tables/sample_statistics.csv').set_index('sample')
+        self.assertTrue(stats.loc[corrected.index,'n_measurements'].eq(1).all())
+        self.assertTrue(stats.loc[corrected.index,'SD'].isna().all())
+        for values in [labels.set_index('sample').separation_coefficient,
+                       original_hd().set_index('sample').original_HD_coefficient,
+                       self.figure.y, stats.mean_S_HD]:
+            np.testing.assert_allclose(values.loc[corrected.index], corrected.current_S_HD,
+                                       rtol=0, atol=1e-12)
+
     def test_estimates_and_limits_not_eta10(self):
         selected = self.stats.loc[self.stats.potential_metric.ne('eta10')]
         self.assertTrue(selected.eta10_mean_mV.isna().all())

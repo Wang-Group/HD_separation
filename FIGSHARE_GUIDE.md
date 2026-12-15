@@ -28,3 +28,24 @@ Use [the manuscript figure directory](0-Figures/manuscript/) for Figures 1,
 3 and 4. Older deposits may also include alternative panels
 and earlier layouts. For example, the literature comparison is in Supplementary
 Table 12, not a fourth panel of the final Figure 4.
+
+## Screening record check
+
+The 561 initial measurements in Figure 3B include 19 revised coefficients.
+The model inputs, repeated validation, SHAP summaries and projection maps use
+these values. The BO observations and overpotential measurements did not change.
+
+For the archive containing `Figure1/screening_injections.csv`, run from the
+repository root with NumPy installed:
+
+```bash
+python others_revision/screening_ms/verify_injections.py Figure1.zip --targets ml_revision/inputs/reference/original_targets.csv
+```
+
+The index lists the 28 measurements reviewed (19 updated, 9 retained), not
+the full library. Rows are one-based physical CSV lines, including the 27 header
+lines. The script fits the two response lines from file232.csv, subtracts a
+linear baseline and averages each signal 50 to 100 seconds after its indexed
+onset. It checks the three injection coefficients, then averages only the
+injections listed for that sample. This verifies numerical recovery from the
+assigned scans; sample identity is not inferred from the mass spectrum.

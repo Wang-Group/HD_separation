@@ -43,8 +43,47 @@ From this directory, check the saved cohort and raw-file availability without fi
 python -m unittest test_eis_sources.py
 ```
 
-EIS/DRT refitting additionally requires `pyDRTtools` and `cvxopt`; it is separate
-from the ML environment and is not run by ML verification. The DRT script
-records the fixed regularization and solver settings. Plot scripts use the
-saved numerical tables; the good-fit-background script writes timestamped
-panel exports. Complete manuscript layout edits are made in the assembled SVG.
+For a label-only revision, run these steps in order. The first uses NumPy,
+pandas, openpyxl, SciPy, Matplotlib and scikit-learn. The second uses the
+DRT plotting environment (pyDRTtools 0.2, CVXOPT, pandas, openpyxl, NumPy,
+Matplotlib and Arial). Both default to the project separation-coefficient
+workbook. Alternatively, pass the same `--labels targets.csv` to each step
+with columns `sample` (without the .json suffix) and `separation_coefficient`.
+
+```powershell
+python refresh_hd.py
+python refresh_hd.py --panels
+python -m unittest test_eis_sources.py
+```
+
+The first step reuses the target-independent spectra and distributions. It
+updates the EIS correlations, DRT statistics, post-fit checks and two archived
+sensitivity analyses. The latter retain 561 screening and 145 follow-up/BO
+spectra; only screening labels are updated. The standalone GCV refit writes to
+`eis_pydrttools_pwl_gcv_initial_refit` so it cannot truncate the larger archive.
+`drt_screening_associations.csv` reports two-sided Spearman tests for the
+screening data. The 0.8-20 ms area is summed inclusively before applying the
+0.01-ohm display floor.
+
+The second step refits the candidate spectra, reruns the diversity selection,
+and rebuilds all six PNG/SVG panel sources. It refreshes the existing
+`20260505_211231` source identifier in place. Running the background script
+directly still writes a new timestamped preview. Final layout edits are made
+in the assembled manuscript SVG.
+
+### Panel data
+
+File names retain the original plotting order: the Nyquist plot labeled B in
+the scripts is manuscript **3A**; the DRT map labeled A is **3B**.
+
+- `figure3AB_top_bottom_samples.csv` lists the ten representative spectra.
+  The corrected low-H/D group includes Sc-Y in place of Mo-In.
+  `figure3B_diverse_selection_pool.csv` records the candidates and selection
+  order; `figure3B_diverse_pydrttools_eis_fits.csv` contains their ten fits.
+  Frequencies up to 1 kHz give 390 measured/fitted point pairs.
+- The good-fit background uses the saved 144-spectrum library. Excluding
+  foreground overlap and applying the axis limits leaves 141 spectra.
+- `figure3B_top_bottom_pydrttools_eis_fits.csv` is a separate low-error
+  comparison, not the manuscript foreground. It contains the ten smallest
+  imaginary-component relative errors in each set of 20 H/D extremes, as
+  recorded in `figure3B_low_error_selection_pool.csv`.

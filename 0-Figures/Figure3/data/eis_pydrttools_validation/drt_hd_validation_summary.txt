@@ -15,37 +15,37 @@ DRT skipped/error spectra: 0
 
 Focused DRT correlations:
                  subset                         feature   n  pearson  spearman
-initial_screening_no_BO              drt_total_area_ohm 561  -0.2248   -0.4199
-initial_screening_no_BO                    imag_loss_r2 561   0.0237   -0.0604
-initial_screening_no_BO              imag_loss_rel_rmse 561   0.0086    0.0817
-initial_screening_no_BO        long_over_short_tau_area 561   0.0198   -0.2908
-initial_screening_no_BO     long_tau_0p1_10Hz__fraction 561   0.0638    0.0281
-initial_screening_no_BO       mid_tau_10_1kHz__fraction 561   0.0130    0.0393
-initial_screening_no_BO   short_tau_1k_100kHz__fraction 561   0.1844    0.3728
-initial_screening_no_BO very_long_tau_0p1_1Hz__fraction 561  -0.0026   -0.0888
+initial_screening_no_BO              drt_total_area_ohm 561  -0.2206   -0.4120
+initial_screening_no_BO                    imag_loss_r2 561   0.0226   -0.0623
+initial_screening_no_BO              imag_loss_rel_rmse 561   0.0105    0.0827
+initial_screening_no_BO        long_over_short_tau_area 561   0.0200   -0.2820
+initial_screening_no_BO     long_tau_0p1_10Hz__fraction 561   0.0650    0.0314
+initial_screening_no_BO       mid_tau_10_1kHz__fraction 561   0.0119    0.0372
+initial_screening_no_BO   short_tau_1k_100kHz__fraction 561   0.1770    0.3640
+initial_screening_no_BO very_long_tau_0p1_1Hz__fraction 561  -0.0037   -0.0922
 
 Top initial-screening DRT correlations:
                         feature   n  pearson  spearman
-             drt_total_area_ohm 561  -0.2248   -0.4199
-             drt_peak_gamma_ohm 561  -0.1538   -0.3786
-  short_tau_1k_100kHz__fraction 561   0.1844    0.3728
-    long_tau_0p1_10Hz__area_ohm 561  -0.2499   -0.3117
-       long_over_short_tau_area 561   0.0198   -0.2908
-      mid_tau_10_1kHz__area_ohm 561  -0.2289   -0.2673
-                   real_loss_r2 561   0.0004   -0.2625
-very_long_tau_0p1_1Hz__area_ohm 561  -0.1594   -0.2517
-  short_tau_1k_100kHz__area_ohm 561  -0.0522   -0.2415
-               combined_loss_r2 561  -0.0055   -0.1498
-                 drt_peak_tau_s 561  -0.1697   -0.1459
-           drt_peak_log10_tau_s 561  -0.0866   -0.1459
-               pydrttools_R_ohm 561  -0.1503   -0.1245
-very_long_tau_0p1_1Hz__fraction 561  -0.0026   -0.0888
+             drt_total_area_ohm 561  -0.2206   -0.4120
+             drt_peak_gamma_ohm 561  -0.1508   -0.3715
+  short_tau_1k_100kHz__fraction 561   0.1770    0.3640
+    long_tau_0p1_10Hz__area_ohm 561  -0.2444   -0.3034
+       long_over_short_tau_area 561   0.0200   -0.2820
+      mid_tau_10_1kHz__area_ohm 561  -0.2290   -0.2653
+                   real_loss_r2 561   0.0019   -0.2544
+very_long_tau_0p1_1Hz__area_ohm 561  -0.1574   -0.2493
+  short_tau_1k_100kHz__area_ohm 561  -0.0524   -0.2415
+               combined_loss_r2 561  -0.0056   -0.1471
+                 drt_peak_tau_s 561  -0.1687   -0.1368
+           drt_peak_log10_tau_s 561  -0.0779   -0.1368
+               pydrttools_R_ohm 561  -0.1458   -0.1166
+very_long_tau_0p1_1Hz__fraction 561  -0.0037   -0.0922
                    n_eis_points 561   0.1052    0.0880
-               freq_min_used_hz 561  -0.0253   -0.0880
-             imag_loss_rel_rmse 561   0.0086    0.0817
-                   imag_loss_r2 561   0.0237   -0.0604
-         pydrttools_wall_time_s 561   0.0612    0.0534
-                 pydrttools_L_h 561   0.0233    0.0523
+               freq_min_used_hz 561  -0.0251   -0.0880
+             imag_loss_rel_rmse 561   0.0105    0.0827
+                   imag_loss_r2 561   0.0226   -0.0623
+                 pydrttools_L_h 561   0.0243    0.0541
+         pydrttools_wall_time_s 561   0.0600    0.0493
 
 Interpretation:
 - Total DRT relaxation area is negatively correlated with HD separation.

@@ -31,8 +31,7 @@ try:
         from pyDRTtools.runs import EIS_object, simple_run
 except ImportError as exc:  # pragma: no cover - environment guard
     raise SystemExit(
-        "Run this script with the DRT conda env: "
-        "C:\\Users\\yibinjiang\\anaconda3\\envs\\DRT\\python.exe"
+        "Refitting the Figure 3 spectra requires pyDRTtools and cvxopt."
     ) from exc
 
 cvxopt.solvers.options["show_progress"] = False

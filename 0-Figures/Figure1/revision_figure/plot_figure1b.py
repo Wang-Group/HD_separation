@@ -1,4 +1,4 @@
-"""Render panel B only from the reviewed LSV extraction and original HD data."""
+"""Render companion panel B from reviewed LSV and screening H/D data."""
 from pathlib import Path
 import hashlib
 import json
@@ -118,9 +118,9 @@ def main():
     plt.close(fig)
     info=dict(plotted_samples=len(data),excluded_samples=len(excluded),
               metrics=data.metric.value_counts().to_dict(),frontier_samples=stars['sample'].tolist(),
-              HD_policy='Original HD values only; no newly added HD measurements or HD error bars.',
+              HD_policy='Screening and BO coefficients including 19 corrected screening values (HD19); no supplementary H/D repeats or H/D error bars.',
               LSV_policy='Crossing eta10 mean and sample SD. If no crossings, average adopted rising/nearest estimates together, explicitly as estimates. Otherwise show furthest scan limit or no-result placeholder.',
-              grouping_policy='Pool audited same-recipe individual curves once under ordinary catalyst names. Initial-submission HD means are pooled by their measurement counts.',
+              grouping_policy='Pool audited same-recipe individual curves once under ordinary catalyst names. H/D means are pooled by their measurement counts.',
               no_crossing_policy='Samples without a usable result shown at 10 mV as open left triangles; display placeholders only. No assigned eta10 or SD.',
               frontier_policy='Unclipped eta10 means; rising points, bounds and pure metals excluded. Same-recipe groups treated as ordinary samples.',
               display_window=[LOW,HIGH],axis_window=[0,560],
@@ -128,7 +128,7 @@ def main():
               literature_identity_note='Catalyst labels omitted for manual annotation in Inkscape.',
               input_sha256={**input_hashes(), **{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [Path(__file__), *INPUT.glob('*.csv')]}})
     (OUT/'provenance.json').write_text(json.dumps(info,indent=2),encoding='utf-8')
-    (OUT/'caption.txt').write_text('Figure 1B. Original H/D separation coefficients versus reviewed LSV overpotential. '
+    (OUT/'caption.txt').write_text('Figure 1B. Reviewed H/D separation coefficients versus reviewed LSV overpotential. '
         'Horizontal bars show mean +/- sample SD of accepted eta10 measurements (n >= 2). '
         'Diamonds denote mean rising/nearest-point estimates for samples without accepted eta10 and are not measured eta10; their bars, where present, are estimate SDs. '
         'Scan-only samples are shown at their furthest tested limit, not as averaged eta10. '

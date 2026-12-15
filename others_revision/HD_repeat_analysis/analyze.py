@@ -110,9 +110,17 @@ def main():
         else:
             old_id = row['reference_initial_ids'] or sample
             old_id = canonical(old_id)
-            assert abs(value - float(initial[old_id]['separation_coefficient'])) <= 1.5e-5
+            submitted = float(initial[old_id]['separation_coefficient'])
             measurement_id = 'initial:' + old_id
-            source = 'Initial-submission coefficient table; identity: ' + old_id
+            if row['category'] == 'corrected_screening':
+                assert old_id == sample and initial[old_id]['source_type'] == 'initial_screening_561'
+                assert row['initial_value_retained'] == 'False' and value != submitted
+                assert float(row['initial_S_HD']) == submitted
+                assert abs(float(row['latest_received_value']) - submitted) <= 1.5e-5
+                source = 'Corrected screening coefficient (HD19); identity: ' + old_id
+            else:
+                assert abs(value - submitted) <= 1.5e-5
+                source = 'Initial-submission coefficient table; identity: ' + old_id
             metadata = ''
         records.append(dict(sample=sample, measurement_id=measurement_id, S_HD=value,
             category=row['category'], reference_group=sample in REFERENCE_GROUPS,
@@ -158,10 +166,14 @@ def main():
     excluded = [row for row in manifest_rows if row['adopted'] != 'True']
     assert len(excluded) == 26
     categories = Counter(row['category'] for row in records)
+    assert categories['corrected_screening'] == 19
+    assert all(len(grouped[row['sample']]) == 1 for row in records
+               if row['category'] == 'corrected_screening')
     summary = dict(n_coefficients=806, n_sample_groups=len(sample_rows), n_repeat_groups=len(repeated),
         n_single_value_groups=counts[1], coefficients_in_repeat_groups=sum(row['n_measurements'] for row in repeated),
         replicate_counts=dict(sorted(counts.items())), source_categories=dict(categories),
-        adopted_added_or_revised_coefficients=104, excluded_S_measurements=26,
+        adopted_added_or_revised_coefficients=len(injection_summary) + categories['corrected_screening'],
+        corrected_screening_singletons=categories['corrected_screening'], excluded_S_measurements=26,
         confirmed_independent_original_and_reprocessed_pairs=len(coexist),
         largest_rounding_difference=largest_rounding_difference,
         all_repeated=distribution(repeated), non_reference_pairs=distribution(nonrefs),

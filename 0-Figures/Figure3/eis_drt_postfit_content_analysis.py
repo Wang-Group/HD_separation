@@ -399,8 +399,9 @@ def write_summary(
     )
 
 
-def main() -> None:
-    OUT_FIG.mkdir(parents=True, exist_ok=True)
+def main(*, plots: bool = True) -> None:
+    if plots:
+        OUT_FIG.mkdir(parents=True, exist_ok=True)
     features = pd.read_csv(FEATURES_FILE)
     distributions = pd.read_csv(DISTRIBUTIONS_FILE)
     features = features[features["dataset_subset"].eq("initial_screening_no_BO")].copy()
@@ -420,12 +421,14 @@ def main() -> None:
     )
     predictive.to_csv(IN_DATA / "drt_postfit_predictive_checks.csv", index=False)
 
-    plot_partial_features(partial)
-    plot_tau_partial(tau_corr)
+    if plots:
+        plot_partial_features(partial)
+        plot_tau_partial(tau_corr)
     write_summary(partial, medians, tau_corr, predictive)
 
     print(f"Post-fit DRT content outputs written to: {IN_DATA}")
-    print(f"Post-fit DRT content figures written to: {OUT_FIG}")
+    if plots:
+        print(f"Post-fit DRT content figures written to: {OUT_FIG}")
 
 
 if __name__ == "__main__":

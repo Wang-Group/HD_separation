@@ -1,7 +1,7 @@
 # Manuscript Figures
 
 The PNG and PDF files here are the final manuscript exports for Figures 1, 3 and 4.
-`Figure3.svg` is the corresponding editable layout for Figure 3. Panel-analysis
+`Figure3.svg` and `Figure4.svg` are the editable layouts. Panel-analysis
 scripts do not automatically replace these complete figures.
 
 ## Panel Sources

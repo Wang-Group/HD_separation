@@ -78,6 +78,18 @@ class OverviewTests(unittest.TestCase):
             if row['plotted_potential_SD_mV'] is not None:
                 self.assertAlmostEqual(row['plotted_potential_SD_mV'], stats.loc[row['sample'], 'potential_SD_mV'])
 
+    def test_saved_overview_matches_adopted_values(self):
+        saved = pd.read_csv(HERE / 'overview_points.csv').set_index('sample')
+        current = pd.DataFrame(self.rows).set_index('sample')
+        self.assertTrue(saved.index.equals(current.index))
+        for field in ['HD_mean', 'HD_SD', 'plotted_potential_mean_mV', 'plotted_potential_SD_mV']:
+            np.testing.assert_allclose(saved[field], current[field], rtol=0, atol=1e-12)
+        corrected = saved.loc[saved.HD_source_categories.eq('corrected_screening')]
+        self.assertEqual(len(corrected), 8)
+        self.assertTrue(corrected.n_HD.eq(1).all())
+        self.assertTrue(corrected.SD_category.eq('potential_only').all())
+        self.assertTrue(corrected.HD_SD.isna().all())
+
     def test_all_estimates_are_explicit(self):
         selected = [r for r in self.rows if r['potential_metric'] == 'estimate']
         self.assertEqual({r['sample'] for r in selected}, {'Co-V11', 'Eu-Pd', 'W-Pd'})

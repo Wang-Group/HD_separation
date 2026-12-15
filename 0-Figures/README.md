@@ -7,7 +7,7 @@ Use the final PNG or PDF for the complete figure.
 | --- | --- | --- | --- | --- |
 | 1 | Automated experimental platform | - | [PNG](manuscript/Figure1.png) | [PDF](manuscript/Figure1.pdf) |
 | 3 | EIS/DRT, H/D SHAP and initial-only global descriptor maps | [SVG](manuscript/Figure3.svg) | [PNG](manuscript/Figure3.png) | [PDF](manuscript/Figure3.pdf) |
-| 4 | BO batch fronts, hypervolume improvement and local descriptor overlays | - | [PNG](manuscript/Figure4.png) | [PDF](manuscript/Figure4.pdf) |
+| 4 | BO batch fronts, hypervolume improvement and local descriptor overlays | [SVG](manuscript/Figure4.svg) | [PNG](manuscript/Figure4.png) | [PDF](manuscript/Figure4.pdf) |
 
 ## Reproduction Sources
 

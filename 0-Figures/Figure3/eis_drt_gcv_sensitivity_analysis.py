@@ -7,8 +7,9 @@ import eis_drt_hd_separation_validation as drt
 
 
 def main() -> None:
-    drt.OUT_DATA = drt.FIG3_DIR / "data" / "eis_pydrttools_pwl_gcv_validation"
-    drt.OUT_FIG = drt.FIG3_DIR / "outputs" / "eis_pydrttools_pwl_gcv_validation"
+    # A screening-only refit must not truncate the archived 706-spectrum check.
+    drt.OUT_DATA = drt.FIG3_DIR / "data" / "eis_pydrttools_pwl_gcv_initial_refit"
+    drt.OUT_FIG = drt.FIG3_DIR / "outputs" / "eis_pydrttools_pwl_gcv_initial_refit"
     drt.PYDRT_RBF_TYPE = "PWL"
     drt.PYDRT_DATA_USED = "Combined Re-Im Data"
     drt.PYDRT_INDUCT_USED = 1

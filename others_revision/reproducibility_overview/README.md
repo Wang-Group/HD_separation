@@ -1,6 +1,9 @@
 # Reproducibility Overview
 
-Updated 25 October 2026 using the current automatic LSV extraction.
+Updated 15 December 2026 using the reviewed H/D coefficients (HD19).
+Eight of the 19 corrected screening samples have a potential SD and appear
+here. Each has one H/D measurement, so only its vertical position changes.
+The other 11 have no SD on either axis.
 Figure 1B, the LSV SD distribution and this overview share the same
 `lsv_plot_data.py` aggregation. No special Co-V11 selection override remains.
 
@@ -45,7 +48,8 @@ Its measured-eta10 fields remain blank.
 
 Both figures have identical numerical LSV means/SDs before Figure 1B's
 display-only clipping. This overview uses retained H/D repeat means and SDs.
-Figure 1B uses initial-submission H/D values and no vertical error bars.
+The companion Figure 1B uses reviewed screening and BO values without
+supplementary H/D repeats or vertical error bars.
 Both use the same recipe aliases, without duplicate catalyst entries.
 
 ## Reproduction

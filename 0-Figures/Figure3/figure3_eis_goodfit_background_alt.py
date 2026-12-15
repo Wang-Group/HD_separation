@@ -22,10 +22,10 @@ BACKGROUND_LINE_ALPHA = 0.80
 BACKGROUND_LINEWIDTH = 0.52
 
 
-def output_paths(stem: str, timestamp: str) -> tuple[Path, Path]:
+def output_paths(stem: str, timestamp: str, replace: bool = False) -> tuple[Path, Path]:
     png = base.OUT_FIG / f"{stem}_{timestamp}.png"
     svg = base.OUT_FIG / f"{stem}_{timestamp}.svg"
-    if png.exists() or svg.exists():
+    if not replace and (png.exists() or svg.exists()):
         raise FileExistsError(f"Refusing to overwrite existing output: {png} / {svg}")
     return png, svg
 
@@ -93,9 +93,9 @@ def plot_good_fit_background(ax: plt.Axes, data: pd.DataFrame) -> pd.DataFrame:
     return background
 
 
-def save_background_csv(background: pd.DataFrame, timestamp: str) -> Path:
+def save_background_csv(background: pd.DataFrame, timestamp: str, replace: bool = False) -> Path:
     path = base.DRT_DATA_DIR / f"figure3B_goodfit_background_samples_{timestamp}.csv"
-    if path.exists():
+    if path.exists() and not replace:
         raise FileExistsError(f"Refusing to overwrite existing output: {path}")
     cols = [
         "sample",
@@ -122,9 +122,9 @@ def separation_mappable(data: pd.DataFrame):
     return sm
 
 
-def main() -> None:
+def main(*, replace_panel_source: bool = False) -> None:
     base.OUT_FIG.mkdir(parents=True, exist_ok=True)
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    timestamp = "20260505_211231" if replace_panel_source else datetime.now().strftime("%Y%m%d_%H%M%S")
     data = base.load_panel_a_data()
 
     fig_b, ax_b = plt.subplots(figsize=(5.9, 5.0), constrained_layout=True)
@@ -133,7 +133,7 @@ def main() -> None:
     base.add_top_colorbar(fig_b, ax_b, separation_mappable(data))
     remove_gridlines(ax_b)
     png_b, svg_b = output_paths(
-        "figure3B_eis_top_bottom_goodfit_background_initial", timestamp
+        "figure3B_eis_top_bottom_goodfit_background_initial", timestamp, replace_panel_source
     )
     fig_b.savefig(png_b, dpi=300)
     fig_b.savefig(svg_b)
@@ -147,13 +147,13 @@ def main() -> None:
     base.add_top_colorbar(fig_ab, axes[1], scatter)
     remove_gridlines(*axes)
     png_ab, svg_ab = output_paths(
-        "figure3AB_eis_drt_top_row_goodfit_background_initial", timestamp
+        "figure3AB_eis_drt_top_row_goodfit_background_initial", timestamp, replace_panel_source
     )
     fig_ab.savefig(png_ab, dpi=300)
     fig_ab.savefig(svg_ab)
     plt.close(fig_ab)
 
-    csv_path = save_background_csv(background, timestamp)
+    csv_path = save_background_csv(background, timestamp, replace_panel_source)
     print(f"Good-fit background spectra: {len(background)}")
     print(f"Standalone B: {png_b}")
     print(f"Combined AB: {png_ab}")

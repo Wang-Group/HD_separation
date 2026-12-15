@@ -1,9 +1,9 @@
 # H/D Separation Coefficient Repeatability
 
-Updated 25 October 2026. This standalone analysis uses the already
-adopted coefficient table. It does not change Figure 1B, ML targets, the working
-SI/manuscript/response letter, or any instrument file. No excluded measurement
-has been reinstated.
+Updated 15 December 2026. This analysis uses adopted measurement-level
+coefficients. The 19 reviewed screening corrections (HD19) replace singleton
+values only. They neither add measurements nor change any repeat SD, histogram
+bin or cumulative proportion. No excluded measurement has been reinstated.
 
 ## Results
 
@@ -46,38 +46,23 @@ the same 98 catalysts (95.15%); percentages are evaluated at the plotted thresho
 It is not an absolute pairwise difference or a confidence interval. Relative-SD
 statistics remain available in the tables but are not used for the second panel.
 
-## Where the Data Are
+## Data and provenance
 
-- Additional measurements: the Z: project directory
-  `HD_separation/SI_data/error_bar/S`, batches 29-36. It contains nine MS CSVs
-  covering 113 measurement groups: 87 adopted and 26 previously excluded.
-- Another 17 adopted added/revised coefficients trace to initial-screening MS
-  CSVs file293, file294, file295 and file309 under
-  `Z:/0-data/H-D_splitting/Raw Data/4-manual/robotic_arm/0-initial/`.
-- The source-linked local export is
-  `revision-response/HD_separation/revision_response/analysis/electrochemical/inputs/instrument_exports/repeated_HD_S_raw/`.
-  Its raw copies and extraction tests remain there; this folder only snapshots
-  the numerical evidence needed to reproduce the repeatability review.
-- The old GitHub initial table is
-  `C:/Users/yibinjiang/Documents/GitHub/HD_separation/0-Figures/Figure1/data/figure1_bottom_this_work_from_all_data.csv`.
-  All 709 H/D values match the frozen initial-submission table exactly.
-- Complete absolute source paths and checksums are retained in
-  `source_manifest.json`, `data/raw_source_manifest.json` and
-  `tables/measurement_sources.csv`.
-
-The current Z: summary workbook matches the latest audited snapshot. All 32
-checked raw CSV/JSON source files, including calibration files, match their
-snapshots. The six existing source-export tests passed, including a relocated
-raw-data replay. All 104 added/revised adopted values agree with the saved
-last-two-injection means within 0.00000497 (summary rounding).
-
-The initial values and previously grouped reference values are accepted from
-the initial table; this is not a new raw replay of every original coefficient.
+- `data/initial_submission.csv` preserves the 709 historical records.
+- In `data/adopted_coefficients.csv`, `initial_S_HD` and `latest_received_value`
+  preserve the historical and received values. Use `current_S_HD` for analysis.
+  The 19 rows marked `corrected_screening` use the reviewed screening result,
+  not the old value or an average of the two. Their measurement IDs are unchanged.
+- The other 104 additions or revisions have linked injection data: 87 adopted
+  measurements from supplementary batches 29-36 and 17 historical reprocessings.
+  The 26 excluded supplementary measurements remain excluded.
+- `source_manifest.json` records snapshot hashes. The supplementary and historical
+  injection checks use the archived inputs, not a replay of all screening runs.
 
 ## Calculation and Replicate Definition
 
-Each MS measurement is represented by the mean of the last two usable
-injections, following the earlier confirmed rule. Cu-V uses its two actually
+For the 104 injection-linked measurements, use the mean of the two retained
+injections. Cu-V uses its two actually
 recorded usable injections after the failed first injection. Those injections
 are technical readings of one measurement, not two independent catalyst repeats.
 
@@ -126,17 +111,16 @@ Text for SI integration; these findings also support response H/D repeatability:
 > assigned an SD of zero. These statistics describe variation across the
 > adopted measurements and acquisition/calibration batches.
 
-Keep this H/D repeatability discussion separate from the decision to use the
-original H/D outcome in Figure 1B and the manuscript ML workflows. Reviewing
-these repeats does not authorize replacing those outcomes with repeated means.
+The companion Figure 1B and the H/D models use reviewed screening values,
+not means incorporating supplementary repeat measurements.
 
 ### Grouping Note
 
 The aliases in `../reproducibility_overview/recipe_evidence.json` pool matching
 Co-Fe, Co-Mo, Co-Ni, Co-V and Fe-Ni recipes. Source labels remain in the
 measurement-source table, and measurement IDs are unique. There are 672
-catalysts after pooling, matching the LSV plotting identities. Individual
-coefficient values and the adoption/exclusion policy are unchanged.
+catalysts after pooling, matching the LSV plotting identities. Pooling does
+not change the individual coefficients or the adoption/exclusion policy.
 
 ## Contents and Reproduction
 

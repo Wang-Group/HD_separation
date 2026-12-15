@@ -83,7 +83,7 @@ def plot(rows, counts):
     ax.set(xlim=xlim, ylim=ylim, xlabel='Mean overpotential (mV)', ylabel='Mean H/D separation coefficient')
     ax.grid(color='#e6e6e6', lw=.6, alpha=.6)
     ax.set_axisbelow(True)
-    offsets = {'Co-V11': (32, -35), 'Eu-Pd': (55, 12), 'W-Pd': (45, 25)}
+    offsets = {'Co-V11': (32, -35), 'Eu-Pd': (55, 12), 'W-Pd': (-31, 16)}
     for r in rows:
         if r['potential_metric'] != 'eta10':
             label = r['sample'] + '\nestimate, not $\\eta_{10}$'
@@ -120,7 +120,8 @@ def main():
         policy='Union of catalysts with an eta10 SD, estimate-potential SD, or H/D SD. '
         'Crossing means are preferred; estimates are only used without accepted crossings and are labelled separately. '
         'Audited same-recipe measurements pooled once using the same LSV aggregation as Figure 1B. '
-        'H/D repeat means/SDs use adopted individual coefficients; Figure 1B instead uses initial-submission H/D values. '
+        'H/D means and SDs use adopted individual coefficients, including eight corrected screening singletons (HD19). '
+        'The companion Figure 1B excludes supplementary H/D repeats. '
         'Uncapped means and sample SDs. No Pareto analysis or ML.')
     (HERE / 'summary.json').write_text(json.dumps(summary, indent=2)+'\n', encoding='utf-8')
     assert before == {**input_hashes(), 'HD_statistics': hashlib.sha256(HD_SOURCE.read_bytes()).hexdigest()}

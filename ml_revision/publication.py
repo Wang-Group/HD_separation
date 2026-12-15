@@ -47,7 +47,7 @@ def main():
     with PdfPages(OUT/'predictive_figures.pdf') as pdf:
         main_shap(phi,pred,metrics,settings,'hd_icp','stratified_random','without_bo','icp','hd_shap_random','',pdf,figures)
         main_shap(phi,pred,metrics,settings,'hd_icp','unseen_pair','without_bo','icp','hd_shap_unseen','',pdf,figures)
-        multi_bars(phi, [(f'{letter}  {plabel}, {alabel.lower()}', 'hd_icp', arm, protocol)
+        multi_bars(phi, [(f'{letter}  {plabel}, {alabel[0].lower()}{alabel[1:]}', 'hd_icp', arm, protocol)
             for letter,(protocol,plabel,arm,alabel) in zip('ABCD',
                 [(p,pl,a,al) for p,pl in PROTOCOLS for a,al in ARMS])],
             'hd_validation_shap','',pdf,figures)
@@ -74,7 +74,10 @@ def main():
             ax.spines[['top','right']].set_visible(False)
         save_plot(fig,'hd_selection_frequency','',pdf,figures)
     typography=normalize_exports(OUT,apply=True)
-    save(ROOT/'checks/figure_typography.json',dict(corrections=typography,remaining=normalize_exports(OUT)))
+    remaining=normalize_exports(OUT)
+    for record in typography+remaining:
+        record['svg']=Path(record['svg']).relative_to(ROOT).as_posix()
+    save(ROOT/'checks/figure_typography.json',dict(corrections=typography,remaining=remaining))
     from pypdf import PdfWriter
     combined=PdfWriter()
     for entry in figures:combined.append(OUT/(entry['file']+'.pdf'))
