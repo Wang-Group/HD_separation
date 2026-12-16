@@ -28,8 +28,8 @@ python plot_and_tables.py
 
 This calls the shared plotting analysis in
 `../../0-Figures/Figure1/revision_figure/plot_eta10_repeatability.py`.
-Its aggregation module `lsv_plot_data.py` is also used by Figure 1B and the
-joint reproducibility overview. It rebuilds means/SDs from curve records and
+The shared module `lsv_plot_data.py` supplies the activity-separation plot and
+the joint overview. It rebuilds means/SDs from curve records and
 validates them against the extraction before the same-recipe pooling.
 
 - `figures/lsv_repeatability.{pdf,png,svg}`: current Arial histogram
@@ -40,8 +40,5 @@ validates them against the extraction before the same-recipe pooling.
   and numerical results.
 - `data/eta10_*.csv`: unchanged-identity extraction snapshots, before pooling.
 - `source_manifest.json`: source paths and hashes.
-- `SI_MS_integration_notes.md`: proposed SI/MS integration using these results.
-
-The current figure and statistics support LSV repeatability in Reviewer 1 Comment 8.
-Raw TXT, extraction selections, ML and Figure 4 are unchanged. The response
-integration uses tracked changes; it does not replace the working SI/manuscript.
+- `SI_MS_integration_notes.md`: how the curve counts and SDs relate to
+  Supplementary Figs. 11 and 13.

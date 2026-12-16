@@ -1,4 +1,4 @@
-"""Reproduce and package the shared Figure 1B / LSV repeatability statistics."""
+"""Reproduce the LSV repeatability statistics for Supplementary Figs. 11 and 13."""
 import hashlib
 import json
 from pathlib import Path
@@ -37,7 +37,7 @@ def main():
     manifest = dict(rule='2026-10-25-automatic-rising-with-noise-review', snapshots=snapshots,
         aggregation='Shared lsv_plot_data.py; audited same-recipe measurements pooled from individual curves.',
         source_validation=json.loads((review/'verification.json').read_text(encoding='utf-8')),
-        SI_draft_status='Current tables and figures support response LSV repeatability; SI/MS integration is proposed in SI_MS_integration_notes.md.')
+        publication_scope='LSV repeatability and joint overview (Supplementary Figs. 11 and 13). See SI_MS_integration_notes.md.')
     (HERE/'source_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n', encoding='utf-8')
 
 
