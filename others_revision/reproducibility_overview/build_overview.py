@@ -120,7 +120,7 @@ def main():
         policy='Union of catalysts with an eta10 SD, estimate-potential SD, or H/D SD. '
         'Crossing means are preferred; estimates are only used without accepted crossings and are labelled separately. '
         'Audited same-recipe measurements pooled once using the same LSV aggregation as Figure 1B. '
-        'H/D means and SDs use adopted individual coefficients, including eight corrected screening singletons (HD19). '
+        'H/D means and SDs use adopted individual coefficients, including recalculated initial measurements. '
         'The companion Figure 1B excludes supplementary H/D repeats. '
         'Uncapped means and sample SDs. No Pareto analysis or ML.')
     (HERE / 'summary.json').write_text(json.dumps(summary, indent=2)+'\n', encoding='utf-8')

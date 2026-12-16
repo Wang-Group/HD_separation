@@ -31,21 +31,23 @@ Table 12, not a fourth panel of the final Figure 4.
 
 ## Screening record check
 
-The 561 initial measurements in Figure 3B include 19 revised coefficients.
-The model inputs, repeated validation, SHAP summaries and projection maps use
-these values. The BO observations and overpotential measurements did not change.
-
-For the archive containing `Figure1/screening_injections.csv`, run from the
-repository root with NumPy installed:
+Use the Figure1.zip archive containing file204.csv, file259.csv and file397.csv.
+With Python, NumPy and SciPy, run from the repository root:
 
 ```bash
-python others_revision/screening_ms/verify_injections.py Figure1.zip --targets ml_revision/inputs/reference/original_targets.csv
+python others_revision/screening_ms/recalculate_561.py Figure1.zip --targets ml_revision/inputs/reference/original_targets.csv --out recalculated_561.csv
 ```
 
-The index lists the 28 measurements reviewed (19 updated, 9 retained), not
-the full library. Rows are one-based physical CSV lines, including the 27 header
-lines. The script fits the two response lines from file232.csv, subtracts a
-linear baseline and averages each signal 50 to 100 seconds after its indexed
-onset. It checks the three injection coefficients, then averages only the
-injections listed for that sample. This verifies numerical recovery from the
-assigned scans; sample identity is not inferred from the mass spectrum.
+This reads raw traces and the recorded calibration windows, without executing
+the original notebooks. The output identifies the scan, calibration,
+and injection numbers. The 28-row screening_injections.csv is only a subset.
+The original_targets filename is kept for compatibility: the 561 initial
+measurements are recalculated. The 112 BO observations include the revised Co-Ni12 reference. For its spectrum and replay script, see Figure4.zip, curated/.
+
+The 21 January records use the evening standard for Co-Pd and Cu-Pd and the
+20 January standard for the other 22 samples. In
+`Analysis_results/screening_trace.csv`, `source_match` describes how the scan
+was linked to the sample. The `used_position` column gives the injection
+numbers, starting at 1. For example, `2+3` denotes the mean of the separation
+coefficients from injections 2 and 3.
+The 560 screening samples with usable ICP records enter the main analysis.

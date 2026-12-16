@@ -1,9 +1,7 @@
 # Reproducibility Overview
 
-Updated 15 December 2026 using the reviewed H/D coefficients (HD19).
-Eight of the 19 corrected screening samples have a potential SD and appear
-here. Each has one H/D measurement, so only its vertical position changes.
-The other 11 have no SD on either axis.
+The plotted means and sample SDs use the updated measurement-level
+H/D table. The selection of catalysts for this plot is unchanged.
 Figure 1B, the LSV SD distribution and this overview share the same
 `lsv_plot_data.py` aggregation. No special Co-V11 selection override remains.
 

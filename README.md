@@ -9,7 +9,7 @@ inputs, outputs and reproduction commands; this is not one installable applicati
 Use the [Figshare reader guide](FIGSHARE_GUIDE.md) to match archived measurements
 to the paper, including the CAD files, NMR acquisitions and electrode areas.
 The [H/D target table](ml_revision/inputs/reference/original_targets.csv) includes
-19 corrected initial measurements. The 112 BO measurements are unchanged.
+561 recalculated screening coefficients. The 112 BO observations include the revised Co-Ni12 reference (8.56126). This repeated reference is excluded from model fitting.
 The [screening record check](FIGSHARE_GUIDE.md#screening-record-check) links the
 reviewed coefficients to the individual mass-spectrometry injections.
 

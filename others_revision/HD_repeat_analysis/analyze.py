@@ -69,7 +69,10 @@ def main():
     raw_manifest = json.loads((HERE / 'data/raw_source_manifest.json').read_text(encoding='utf-8-sig'))
     raw_sources = {item['snapshot']: item for item in raw_manifest}
     curves = read_csv(HERE / 'data/adopted_coefficients.csv')
-    initial = {canonical(row['sample']): row for row in read_csv(HERE / 'data/initial_submission.csv')}
+    references = HERE.parent.parent / 'ml_revision/inputs/reference'
+    targets = {row['sample']: float(row['separation_coefficient'])
+               for filename in ('original_targets.csv', 'CoFe_targets.csv')
+               for row in read_csv(references / filename)}
     manifest_rows = read_csv(HERE / 'data/measurement_manifest.csv')
     measurements = {row['record_id']: row for row in manifest_rows}
     assert len(measurements) == len(manifest_rows) == 130
@@ -110,17 +113,18 @@ def main():
         else:
             old_id = row['reference_initial_ids'] or sample
             old_id = canonical(old_id)
-            submitted = float(initial[old_id]['separation_coefficient'])
             measurement_id = 'initial:' + old_id
             if row['category'] == 'corrected_screening':
-                assert old_id == sample and initial[old_id]['source_type'] == 'initial_screening_561'
-                assert row['initial_value_retained'] == 'False' and value != submitted
-                assert float(row['initial_S_HD']) == submitted
-                assert abs(float(row['latest_received_value']) - submitted) <= 1.5e-5
-                source = 'Corrected screening coefficient (HD19); identity: ' + old_id
+                assert old_id == sample and not old_id[-1].isdigit()
+                assert row['initial_value_retained'] == 'False' and value == targets[old_id]
+                source = 'Recalculated screening coefficient; identity: ' + old_id
+            elif old_id == 'Co-Ni12':
+                assert row['initial_value_retained'] == 'False'
+                assert abs(value - targets[old_id]) < 1e-9
+                source = 'Figure4/curated/file229.csv; group 14, injections 2 and 3; identity: Co-Ni12'
             else:
-                assert abs(value - submitted) <= 1.5e-5
-                source = 'Initial-submission coefficient table; identity: ' + old_id
+                assert abs(value - targets[old_id]) <= 1.5e-5
+                source = 'Reference coefficient table; identity: ' + old_id
             metadata = ''
         records.append(dict(sample=sample, measurement_id=measurement_id, S_HD=value,
             category=row['category'], reference_group=sample in REFERENCE_GROUPS,
@@ -130,12 +134,16 @@ def main():
     assert coexist == confirmed
     assert len(injection_summary) == 104
     assert len({row['measurement_id'] for row in records}) == 800
+    recalculated = {row['sample']: float(row['separation_coefficient']) for row in
+                    read_csv(HERE.parent.parent / 'ml_revision/inputs/reference/original_targets.csv')
+                    if not row['sample'][-1].isdigit()}
+    assert len(recalculated) == 561
     for sample in sorted(SINGLE_METALS):
         assert not any(row['sample'] == sample for row in records)
         records.append(dict(sample=sample, measurement_id='initial:' + sample,
-            S_HD=float(initial[sample]['separation_coefficient']), category='initial_single_value',
-            reference_group=False, summary_cell='', raw_source='Initial-submission coefficient table',
-            identity_metadata='', raw_group_1based='', initial_value_retained='True'))
+            S_HD=recalculated[sample], category='recalculated_single_metal',
+            reference_group=False, summary_cell='', raw_source='Full screening recalculation',
+            identity_metadata='', raw_group_1based='', initial_value_retained='False'))
     evidence = json.loads((HERE.parent / 'reproducibility_overview/recipe_evidence.json').read_text(encoding='utf-8'))
     for group in evidence['groups']:
         assert group['initial']['nonzero_recipe'] == group['BO_reference']['nonzero_recipe']
@@ -166,14 +174,16 @@ def main():
     excluded = [row for row in manifest_rows if row['adopted'] != 'True']
     assert len(excluded) == 26
     categories = Counter(row['category'] for row in records)
-    assert categories['corrected_screening'] == 19
-    assert all(len(grouped[row['sample']]) == 1 for row in records
-               if row['category'] == 'corrected_screening')
+    adopted = {row['measurement_id'][8:]: row['S_HD'] for row in records
+               if row['measurement_id'].startswith('initial:') and row['measurement_id'][8:] in recalculated}
+    assert set(recalculated) - set(adopted) == {'Fe-Ca', 'Fe-Sc', 'Fe-Sr'}
+    assert all(value == recalculated[name] for name, value in adopted.items())
     summary = dict(n_coefficients=806, n_sample_groups=len(sample_rows), n_repeat_groups=len(repeated),
         n_single_value_groups=counts[1], coefficients_in_repeat_groups=sum(row['n_measurements'] for row in repeated),
         replicate_counts=dict(sorted(counts.items())), source_categories=dict(categories),
-        adopted_added_or_revised_coefficients=len(injection_summary) + categories['corrected_screening'],
-        corrected_screening_singletons=categories['corrected_screening'], excluded_S_measurements=26,
+        adopted_added_or_revised_coefficients=len(injection_summary) + len(adopted) + 1,
+        recalculated_BO_reference_inputs=1,
+        recalculated_screening_inputs=len(adopted), excluded_S_measurements=26,
         confirmed_independent_original_and_reprocessed_pairs=len(coexist),
         largest_rounding_difference=largest_rounding_difference,
         all_repeated=distribution(repeated), non_reference_pairs=distribution(nonrefs),
@@ -185,7 +195,7 @@ def main():
         recipe_evidence_sha256=sha(HERE.parent / 'reproducibility_overview/recipe_evidence.json'),
         source_policy='Adopted table values retained. No excluded measurement restored. '
                       'Technical injections are not independent experimental repeats. '
-                      'Raw extraction and downstream models/figures are not modified.')
+                      'Screening values are recalculated separately; this summary is for repeatability only.')
     write_csv(out / 'sample_statistics.csv', sample_rows)
     write_csv(out / 'measurement_sources.csv', records)
     write_csv(out / 'reference_groups.csv', refs)

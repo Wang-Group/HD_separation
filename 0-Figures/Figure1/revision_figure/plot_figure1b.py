@@ -118,7 +118,7 @@ def main():
     plt.close(fig)
     info=dict(plotted_samples=len(data),excluded_samples=len(excluded),
               metrics=data.metric.value_counts().to_dict(),frontier_samples=stars['sample'].tolist(),
-              HD_policy='Screening and BO coefficients including 19 corrected screening values (HD19); no supplementary H/D repeats or H/D error bars.',
+              HD_policy='Recalculated screening coefficients and BO coefficients excluding repeated references; no supplementary H/D repeats or H/D error bars.',
               LSV_policy='Crossing eta10 mean and sample SD. If no crossings, average adopted rising/nearest estimates together, explicitly as estimates. Otherwise show furthest scan limit or no-result placeholder.',
               grouping_policy='Pool audited same-recipe individual curves once under ordinary catalyst names. H/D means are pooled by their measurement counts.',
               no_crossing_policy='Samples without a usable result shown at 10 mV as open left triangles; display placeholders only. No assigned eta10 or SD.',

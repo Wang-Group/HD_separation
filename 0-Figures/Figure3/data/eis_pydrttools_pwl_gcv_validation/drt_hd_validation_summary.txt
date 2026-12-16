@@ -9,14 +9,14 @@ The pooled analysis is a sensitivity check, not the cohort used for Figure 3.
 
 Focused DRT correlations:
                        subset                         feature   n  pearson  spearman
-                  all_matched              drt_total_area_ohm 706  -0.2878   -0.5554
-                  all_matched                    imag_loss_r2 706   0.0778    0.0530
-                  all_matched              imag_loss_rel_rmse 706  -0.0458    0.0517
-                  all_matched        long_over_short_tau_area 706  -0.0093   -0.3545
-                  all_matched     long_tau_0p1_10Hz__fraction 706   0.0905    0.0561
-                  all_matched       mid_tau_10_1kHz__fraction 706  -0.2282   -0.2932
-                  all_matched   short_tau_1k_100kHz__fraction 706   0.3110    0.4871
-                  all_matched very_long_tau_0p1_1Hz__fraction 706   0.1471    0.0648
+                  all_matched              drt_total_area_ohm 706  -0.2886   -0.5557
+                  all_matched                    imag_loss_r2 706   0.0776    0.0505
+                  all_matched              imag_loss_rel_rmse 706  -0.0448    0.0539
+                  all_matched        long_over_short_tau_area 706  -0.0096   -0.3541
+                  all_matched     long_tau_0p1_10Hz__fraction 706   0.0900    0.0560
+                  all_matched       mid_tau_10_1kHz__fraction 706  -0.2267   -0.2927
+                  all_matched   short_tau_1k_100kHz__fraction 706   0.3105    0.4864
+                  all_matched very_long_tau_0p1_1Hz__fraction 706   0.1472    0.0655
 digit_suffixed_followup_or_BO              drt_total_area_ohm 145  -0.1639    0.0025
 digit_suffixed_followup_or_BO                    imag_loss_r2 145   0.0214    0.1312
 digit_suffixed_followup_or_BO              imag_loss_rel_rmse 145  -0.0422   -0.1295
@@ -25,34 +25,34 @@ digit_suffixed_followup_or_BO     long_tau_0p1_10Hz__fraction 145   0.0828   -0.
 digit_suffixed_followup_or_BO       mid_tau_10_1kHz__fraction 145  -0.3187   -0.0035
 digit_suffixed_followup_or_BO   short_tau_1k_100kHz__fraction 145  -0.0508   -0.0989
 digit_suffixed_followup_or_BO very_long_tau_0p1_1Hz__fraction 145   0.0341    0.0739
-      initial_screening_no_BO              drt_total_area_ohm 561  -0.2178   -0.4118
-      initial_screening_no_BO                    imag_loss_r2 561   0.0215   -0.0720
-      initial_screening_no_BO              imag_loss_rel_rmse 561   0.0144    0.0911
-      initial_screening_no_BO        long_over_short_tau_area 561   0.0151   -0.2910
-      initial_screening_no_BO     long_tau_0p1_10Hz__fraction 561   0.0460    0.0024
-      initial_screening_no_BO       mid_tau_10_1kHz__fraction 561   0.0203    0.0409
-      initial_screening_no_BO   short_tau_1k_100kHz__fraction 561   0.1780    0.3667
-      initial_screening_no_BO very_long_tau_0p1_1Hz__fraction 561  -0.0275   -0.1088
+      initial_screening_no_BO              drt_total_area_ohm 561  -0.2190   -0.4129
+      initial_screening_no_BO                    imag_loss_r2 561   0.0215   -0.0750
+      initial_screening_no_BO              imag_loss_rel_rmse 561   0.0158    0.0941
+      initial_screening_no_BO        long_over_short_tau_area 561   0.0145   -0.2907
+      initial_screening_no_BO     long_tau_0p1_10Hz__fraction 561   0.0453    0.0023
+      initial_screening_no_BO       mid_tau_10_1kHz__fraction 561   0.0219    0.0413
+      initial_screening_no_BO   short_tau_1k_100kHz__fraction 561   0.1774    0.3660
+      initial_screening_no_BO very_long_tau_0p1_1Hz__fraction 561  -0.0263   -0.1073
 
 Top initial-screening DRT correlations:
                         feature   n  pearson  spearman
-             drt_total_area_ohm 561  -0.2178   -0.4118
-  short_tau_1k_100kHz__fraction 561   0.1780    0.3667
-             drt_peak_gamma_ohm 561  -0.1255   -0.3656
-    long_tau_0p1_10Hz__area_ohm 561  -0.2479   -0.3087
-       long_over_short_tau_area 561   0.0151   -0.2910
-      mid_tau_10_1kHz__area_ohm 561  -0.2241   -0.2679
-very_long_tau_0p1_1Hz__area_ohm 561  -0.1640   -0.2606
-                   real_loss_r2 561   0.0030   -0.2570
-  short_tau_1k_100kHz__area_ohm 561  -0.0438   -0.2381
-         pydrttools_wall_time_s 561  -0.1729   -0.1695
-                 drt_peak_tau_s 561  -0.1814   -0.1553
-           drt_peak_log10_tau_s 561  -0.0948   -0.1553
-               combined_loss_r2 561  -0.0060   -0.1542
-                         lambda 561  -0.0247    0.1513
-               pydrttools_R_ohm 561  -0.1424   -0.1105
-very_long_tau_0p1_1Hz__fraction 561  -0.0275   -0.1088
-             imag_loss_rel_rmse 561   0.0144    0.0911
-                   n_eis_points 561   0.1052    0.0880
-               freq_min_used_hz 561  -0.0251   -0.0880
-                   imag_loss_r2 561   0.0215   -0.0720
+             drt_total_area_ohm 561  -0.2190   -0.4129
+             drt_peak_gamma_ohm 561  -0.1264   -0.3667
+  short_tau_1k_100kHz__fraction 561   0.1774    0.3660
+    long_tau_0p1_10Hz__area_ohm 561  -0.2490   -0.3103
+       long_over_short_tau_area 561   0.0145   -0.2907
+      mid_tau_10_1kHz__area_ohm 561  -0.2255   -0.2687
+very_long_tau_0p1_1Hz__area_ohm 561  -0.1641   -0.2603
+                   real_loss_r2 561   0.0029   -0.2582
+  short_tau_1k_100kHz__area_ohm 561  -0.0461   -0.2401
+         pydrttools_wall_time_s 561  -0.1741   -0.1708
+               combined_loss_r2 561  -0.0057   -0.1560
+                 drt_peak_tau_s 561  -0.1817   -0.1558
+           drt_peak_log10_tau_s 561  -0.0952   -0.1558
+                         lambda 561  -0.0246    0.1531
+               pydrttools_R_ohm 561  -0.1403   -0.1084
+very_long_tau_0p1_1Hz__fraction 561  -0.0263   -0.1073
+             imag_loss_rel_rmse 561   0.0158    0.0941
+                   n_eis_points 561   0.1067    0.0899
+               freq_min_used_hz 561  -0.0252   -0.0899
+                   imag_loss_r2 561   0.0215   -0.0750

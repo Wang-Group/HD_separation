@@ -85,7 +85,14 @@ class OverviewTests(unittest.TestCase):
         for field in ['HD_mean', 'HD_SD', 'plotted_potential_mean_mV', 'plotted_potential_SD_mV']:
             np.testing.assert_allclose(saved[field], current[field], rtol=0, atol=1e-12)
         corrected = saved.loc[saved.HD_source_categories.eq('corrected_screening')]
-        self.assertEqual(len(corrected), 8)
+        sources = pd.read_csv(HERE.parent / 'HD_repeat_analysis/tables/measurement_sources.csv')
+        single = sources.loc[~sources['sample'].duplicated(keep=False)
+                             & sources.category.eq('corrected_screening')].set_index('sample')
+        expected = saved.index.intersection(single.index)
+        self.assertGreater(len(expected), 0)
+        self.assertEqual(set(corrected.index), set(expected))
+        np.testing.assert_allclose(corrected.HD_mean, single.loc[corrected.index, 'S_HD'],
+                                   rtol=0, atol=1e-12)
         self.assertTrue(corrected.n_HD.eq(1).all())
         self.assertTrue(corrected.SD_category.eq('potential_only').all())
         self.assertTrue(corrected.HD_SD.isna().all())

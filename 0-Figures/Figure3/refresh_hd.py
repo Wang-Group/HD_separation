@@ -160,7 +160,7 @@ def update_panels(labels: pd.Series) -> None:
         import figure3_drt_fitting_heatmap as heatmap
 
         features, _ = heatmap.load_heatmap_data()
-        if not np.array_equal(features[HD].to_numpy(), labels.loc[features["sample"]].to_numpy()):
+        if not np.allclose(features[HD].to_numpy(), labels.loc[features["sample"]].to_numpy(), atol=1e-13, rtol=0):
             raise ValueError("Refresh the numerical tables first")
         heatmap.main()
 

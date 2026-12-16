@@ -5,46 +5,46 @@ Question: which DRT-derived quantities besides total DRT area relate to HD separ
 
 Top direct and partial feature associations, initial 561:
                       feature   n  spearman  partial_spearman_control_log_total_area
-  long_tau_0p1_10Hz__fraction 561    0.0314                                   0.1870
-short_tau_1k_100kHz__fraction 561    0.3640                                   0.1363
-             pydrttools_R_ohm 561   -0.1166                                  -0.1073
-               pydrttools_L_h 561    0.0541                                   0.1061
-  long_tau_0p1_10Hz__area_ohm 561   -0.3034                                   0.1029
-                 imag_loss_r2 561   -0.0623                                   0.0780
-    mid_tau_10_1kHz__fraction 561    0.0372                                  -0.0758
-           imag_loss_rel_rmse 561    0.0827                                  -0.0704
-    mid_tau_10_1kHz__area_ohm 561   -0.2653                                  -0.0693
-           drt_peak_gamma_ohm 561   -0.3715                                   0.0686
-     long_over_short_tau_area 561   -0.2820                                  -0.0515
-                 real_loss_r2 561   -0.2544                                   0.0439
+  long_tau_0p1_10Hz__fraction 561    0.0312                                   0.1873
+short_tau_1k_100kHz__fraction 561    0.3634                                   0.1345
+             pydrttools_R_ohm 561   -0.1146                                  -0.1051
+               pydrttools_L_h 561    0.0514                                   0.1033
+  long_tau_0p1_10Hz__area_ohm 561   -0.3050                                   0.1017
+    mid_tau_10_1kHz__fraction 561    0.0375                                  -0.0758
+                 imag_loss_r2 561   -0.0653                                   0.0750
+    mid_tau_10_1kHz__area_ohm 561   -0.2661                                  -0.0696
+           drt_peak_gamma_ohm 561   -0.3728                                   0.0679
+           imag_loss_rel_rmse 561    0.0858                                  -0.0673
+     long_over_short_tau_area 561   -0.2819                                  -0.0504
+                 real_loss_r2 561   -0.2555                                   0.0434
 
 Initial top/bottom 20% HD medians:
                       feature  bottom20_median  top20_median  top_over_bottom
-       separation_coefficient           2.8481        7.0989           2.4925
-           drt_total_area_ohm          42.8103        9.0617           0.2117
-           drt_peak_gamma_ohm          16.2651        4.1702           0.2564
-    mid_tau_10_1kHz__area_ohm           5.2460        1.2433           0.2370
-  long_tau_0p1_10Hz__area_ohm          25.1388        6.0562           0.2409
-short_tau_1k_100kHz__fraction           0.0087        0.0418           4.8120
-  long_tau_0p1_10Hz__fraction           0.6714        0.7286           1.0853
+       separation_coefficient           2.8481        7.1482           2.5098
+           drt_total_area_ohm          42.8103        9.0272           0.2109
+           drt_peak_gamma_ohm          16.2651        4.1625           0.2559
+    mid_tau_10_1kHz__area_ohm           5.3657        1.2565           0.2342
+  long_tau_0p1_10Hz__area_ohm          25.1388        5.8111           0.2312
+short_tau_1k_100kHz__fraction           0.0087        0.0423           4.8597
+  long_tau_0p1_10Hz__fraction           0.6714        0.7193           1.0713
                drt_peak_tau_s           0.1153        0.0466           0.4043
 
 Strongest initial tau-resolved gamma associations:
   tau_s  equivalent_freq_hz  spearman  partial_spearman_control_log_total_area
-0.00149           106.57684  -0.29309                                 -0.16290
-0.00125           127.73635  -0.28438                                 -0.15985
-0.00179            88.92239  -0.27931                                 -0.14995
-0.00104           153.09683  -0.26553                                 -0.15487
-0.00215            74.19241  -0.25824                                 -0.13019
-0.00001         14166.36195  -0.24544                                 -0.08093
-0.00257            61.90244  -0.24246                                 -0.11644
-0.00087           183.49232  -0.24014                                 -0.13383
+0.00149           106.57684  -0.29530                                 -0.16510
+0.00125           127.73635  -0.28785                                 -0.16354
+0.00179            88.92239  -0.28056                                 -0.15101
+0.00104           153.09683  -0.27044                                 -0.16023
+0.00215            74.19241  -0.25872                                 -0.13035
+0.00001         14166.36195  -0.24726                                 -0.08259
+0.00087           183.49232  -0.24511                                 -0.13924
+0.00257            61.90244  -0.24250                                 -0.11609
 
 Exploratory 5-fold predictive checks:
                  subset                     model  mean_cv_r2  sd_cv_r2  mean_cv_mae
-initial_screening_no_BO     ridge_total_area_only      0.1145    0.0333       1.2502
-initial_screening_no_BO         ridge_compact_drt      0.2080    0.0221       1.1689
-initial_screening_no_BO random_forest_compact_drt      0.2899    0.0767       1.0990
+initial_screening_no_BO     ridge_total_area_only      0.1156    0.0337       1.2553
+initial_screening_no_BO         ridge_compact_drt      0.2094    0.0183       1.1732
+initial_screening_no_BO random_forest_compact_drt      0.2920    0.0753       1.1023
 
 Interpretation:
 - Total DRT area remains the main single descriptor.

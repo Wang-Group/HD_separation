@@ -45,3 +45,9 @@ These experimental summaries include same-recipe reference measurements;
 the averaged ML targets exclude those BO references.
 
 See the [manuscript panel source map](../manuscript/README.md) for the assembly.
+
+Co-Ni12 (fourth batch, zero-based row 12) is a repeated reference. Its H/D
+coefficient is the mean of injections 2 and 3 in group 14 of file229.csv.
+The distributed JSON and table contain the analyzed coefficient. They are
+not a log of the inputs available to the optimizer during acquisition.
+The original instrument export and replay script are in Figure4.zip, curated/.

@@ -57,13 +57,13 @@ def check(archive, targets):
         sample = row['sample']
         np.testing.assert_allclose(values, [float(row[f'coefficient_{i}']) for i in (1, 2, 3)],
                                    rtol=1e-9, err_msg=sample)
-        tolerance = .5 * 10 ** -{'Ga-Pt': 4, 'Cd-Zn': 5}.get(sample, 8) + 1e-9
+        tolerance = 1e-8
         np.testing.assert_allclose(np.mean(values[adopted]), float(row['separation_coefficient']),
                                    atol=tolerance, rtol=0, err_msg=sample)
         if targets is not None:
             np.testing.assert_allclose(float(row['separation_coefficient']), targets[sample],
                                        atol=1e-8, rtol=0, err_msg=sample)
-    print(f"Verified {len(rows)} records including {sum(r['review'] == 'updated' for r in rows)} updates.")
+    print(f"Verified {len(rows)} indexed records.")
 
 
 if __name__ == '__main__':

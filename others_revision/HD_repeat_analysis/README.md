@@ -1,13 +1,13 @@
 # H/D Separation Coefficient Repeatability
 
-Updated 15 December 2026. This analysis uses adopted measurement-level
-coefficients. The 19 reviewed screening corrections (HD19) replace singleton
-values only. They neither add measurements nor change any repeat SD, histogram
-bin or cumulative proportion. No excluded measurement has been reinstated.
+The 552 adopted initial screening entries and six single-metal entries use
+the recalculated coefficients. Fe-Ca, Fe-Sc and Fe-Sr retain their separate
+reprocessed measurements in this analysis. Repeat records are not added to
+the model inputs. No excluded measurement has been reinstated.
 
 ## Results
 
-The adopted table contains 800 coefficients. Including the six original-only
+The adopted table contains 800 coefficients. Including the six recalculated
 pure-metal values gives 806 coefficients for 672 catalysts. Of these, 103
 catalysts have repeated measurements and contribute 237 coefficients; the other
 569 catalysts have one value and no estimable sample SD.
@@ -21,10 +21,10 @@ catalysts have repeated measurements and contribute 237 coefficients; the other
 
 Across the 103 catalysts with repeat measurements:
 
-- Median sample SD: **0.62**; interquartile range **0.33-0.97**.
+- Median sample SD: **0.60**; interquartile range **0.33-0.96**.
 - Mean sample SD: **0.68**.
 - Median relative SD (100 x SD / mean): **7.40%**.
-- 79/103 catalysts (**76.70%**) have SD at most 1.
+- 80/103 catalysts (**77.67%**) have SD at most 1.
 - 98/103 catalysts (**95.15%**) have SD at most **1.5**.
 - 74/103 catalysts (**71.84%**) have relative SD at most 10%.
 - Maximum SD: **2.28**, for Co-Fe21 (8.36778 and 11.58839).
@@ -48,11 +48,13 @@ statistics remain available in the tables but are not used for the second panel.
 
 ## Data and provenance
 
-- `data/initial_submission.csv` preserves the 709 historical records.
-- In `data/adopted_coefficients.csv`, `initial_S_HD` and `latest_received_value`
-  preserve the historical and received values. Use `current_S_HD` for analysis.
-  The 19 rows marked `corrected_screening` use the reviewed screening result,
-  not the old value or an average of the two. Their measurement IDs are unchanged.
+- Use `current_S_HD` in `data/adopted_coefficients.csv` for the adopted values.
+  The 552 screening records are checked against the recalculated screening
+  targets. The other reference values are checked against the current BO
+  and Co-Fe tables, not a previous submission.
+- Co-Ni12 is the mean of injections 2 and 3 in group 14 of
+  `Figure4/curated/file229.csv`. The identifier initial:Co-Ni12 denotes
+  the reference run, not a separate catalyst in model training.
 - The other 104 additions or revisions have linked injection data: 87 adopted
   measurements from supplementary batches 29-36 and 17 historical reprocessings.
   The 26 excluded supplementary measurements remain excluded.
@@ -105,8 +107,8 @@ Text for SI integration; these findings also support response H/D repeatability:
 > measurements, four catalysts had eight and one catalyst had
 > nine. Each coefficient was treated as a measurement-level result; technical
 > MS injections used to calculate that coefficient were not counted as
-> independent repeats. The median sample SD was 0.62 (interquartile
-> range 0.33-0.97); 76.70% of catalysts had an SD of at most 1.00, and 95.15%
+> independent repeats. The median sample SD was 0.60 (interquartile
+> range 0.33-0.96); 77.67% of catalysts had an SD of at most 1.00, and 95.15%
 > had an SD of at most 1.5. Catalysts with a single measurement were not
 > assigned an SD of zero. These statistics describe variation across the
 > adopted measurements and acquisition/calibration batches.
@@ -124,7 +126,7 @@ not change the individual coefficients or the adoption/exclusion policy.
 
 ## Contents and Reproduction
 
-- `data/`: frozen adopted coefficients, initial values, source/measurement
+- `data/`: frozen adopted coefficients, source/measurement
   manifests, injection results and the independence confirmation.
 - `tables/sample_statistics.csv`: n, mean, SD, relative SD and values per catalyst.
 - `tables/SD_distribution_thresholds.csv`: exact plotted thresholds and percentages.
