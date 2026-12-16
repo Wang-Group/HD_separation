@@ -113,7 +113,7 @@ Text for SI integration; these findings also support response H/D repeatability:
 > assigned an SD of zero. These statistics describe variation across the
 > adopted measurements and acquisition/calibration batches.
 
-The companion Figure 1B and the H/D models use reviewed screening values,
+The activity comparison and the H/D models use reviewed screening values,
 not means incorporating supplementary repeat measurements.
 
 ### Grouping Note
@@ -143,11 +143,12 @@ python analyze.py
 python plot_distribution.py
 ```
 
-These use local frozen tables, not Z:. To additionally check the instrument
-source hashes when the drive is available:
+These commands use the frozen tables in this repository. To check the original CSV
+and JSON hashes, extract Figshare's `revision_data_20261108.zip` and point
+`--source-root` to the directory containing `raw/`. For example:
 
 ```bash
-python analyze.py --verify-sources
+python analyze.py --verify-sources --source-root revision_data_20261108/02_Mass_spectrometry/HD_measurements
 ```
 
 No run-record or received-assets directories are created. This is a review

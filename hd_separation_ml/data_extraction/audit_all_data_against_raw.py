@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 from collections import defaultdict
 from pathlib import Path
@@ -24,9 +25,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 ALL_DATA_DIR = ROOT / "hd_separation_ml" / "data_extraction" / "all_data"
-RAW_ROOT = Path(
-    r"C:\Users\yibinjiang\Desktop\corrected_data_source\0-data-archive\raw_data"
-)
+RAW_ROOT = Path(os.environ.get("HD_RAW_ROOT", ROOT / "raw_data")).expanduser().resolve()
 OUT_DIR = ROOT / "hd_separation_ml" / "data_extraction" / "all_data_raw_audit"
 
 DATA_TYPES = {
@@ -62,10 +61,10 @@ def sha256(path: Path) -> str:
 
 def rel(path: Path) -> str:
     try:
-        return str(path.relative_to(RAW_ROOT))
+        return path.relative_to(RAW_ROOT).as_posix()
     except ValueError:
         try:
-            return str(path.relative_to(ROOT))
+            return path.relative_to(ROOT).as_posix()
         except ValueError:
             return str(path)
 
@@ -150,8 +149,8 @@ def build_expected_mapping() -> pd.DataFrame:
                             "substance1": substance1,
                             "substance2": substance2,
                             "row_id": row_id,
-                            "mapping_file": str(mapping_file),
-                            "expected_raw_path": str(expected),
+                            "mapping_file": rel(mapping_file),
+                            "expected_raw_path": rel(expected),
                             "expected_raw_relpath": rel(expected),
                             "expected_raw_exists": expected.exists(),
                             "expected_raw_size": expected.stat().st_size if expected.exists() else pd.NA,
@@ -189,7 +188,7 @@ def build_raw_hash_index() -> tuple[dict[str, list[Path]], pd.DataFrame]:
         hash_to_paths[digest].append(path)
         rows.append(
             {
-                "raw_path": str(path),
+                "raw_path": rel(path),
                 "raw_relpath": rel(path),
                 "data_type": data_type,
                 "raw_size": path.stat().st_size,
@@ -208,7 +207,7 @@ def current_files() -> pd.DataFrame:
                 {
                     "sample": path.stem,
                     "data_type": data_type,
-                    "current_path": str(path),
+                    "current_path": rel(path),
                     "current_relpath": rel(path),
                     "current_size": path.stat().st_size,
                     "current_sha256": sha256(path),
@@ -228,9 +227,9 @@ def choose_expected_candidate(current_row: pd.Series, expected: pd.DataFrame) ->
     if candidates.empty:
         return None
     candidates["mapping_rank"] = candidates["mapping_file"].map(
-        lambda value: mapping_priority(Path(value))
+        lambda value: mapping_priority(RAW_ROOT / value)
     )
-    candidates["candidate_sha256"] = candidates["expected_raw_path"].map(lambda value: sha256(Path(value)))
+    candidates["candidate_sha256"] = candidates["expected_raw_path"].map(lambda value: sha256(RAW_ROOT / value))
     candidates["hash_matches_current"] = candidates["candidate_sha256"].eq(
         current_row["current_sha256"]
     )
@@ -242,6 +241,8 @@ def choose_expected_candidate(current_row: pd.Series, expected: pd.DataFrame) ->
 
 
 def run_audit() -> None:
+    if not RAW_ROOT.is_dir():
+        raise FileNotFoundError("Set HD_RAW_ROOT to the original raw_data archive.")
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
     expected = build_expected_mapping()
@@ -267,7 +268,7 @@ def run_audit() -> None:
                     "sample": row["sample"],
                     "data_type": row["data_type"],
                     "current_path": row["current_path"],
-                    "raw_match_path": str(raw_path),
+                    "raw_match_path": rel(raw_path),
                     "raw_match_relpath": rel(raw_path),
                     "raw_match_inferred_type": classify_raw_type(raw_path),
                     "raw_match_size": raw_path.stat().st_size,
@@ -288,8 +289,8 @@ def run_audit() -> None:
                 else "no_expected_mapping_no_exact_match"
             )
         else:
-            expected_path_obj = Path(expected_candidate["expected_raw_path"])
-            expected_path = str(expected_path_obj)
+            expected_path_obj = RAW_ROOT / expected_candidate["expected_raw_path"]
+            expected_path = rel(expected_path_obj)
             expected_relpath = rel(expected_path_obj)
             expected_size = expected_path_obj.stat().st_size
             expected_sha = sha256(expected_path_obj)

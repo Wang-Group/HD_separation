@@ -4,21 +4,15 @@ import os
 
 # Detect the runtime environment
 
+dll_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dlls')
 systype = platform.system()
 if systype == 'Windows':
-    if platform.architecture()[0] == '64bit':
-        zauxdll = ctypes.WinDLL(
-            r'C:\Users\Admin\Documents\GitHub\ec_tool\EC_tool\manager\robotic_arm\motion_controller\dlls\zauxdll.dll')
-        print('Windows x64')
-    else:
-        zauxdll = ctypes.WinDLL(
-            r'C:\Users\Admin\Documents\GitHub\ec_tool\EC_tool\manager\robotic_arm\motion_controller\dlls\zauxdll.dllim')
-        print('Windows x86')
+    zauxdll = ctypes.WinDLL(os.path.join(dll_dir, 'zauxdll.dll'))
 elif systype == 'Darwin':
-    zmcdll = ctypes.CDLL('./dlls/zmotion.dylib')
+    zmcdll = ctypes.CDLL(os.path.join(dll_dir, 'zmotion.dylib'))
     print("macOS")
 elif systype == 'Linux':
-    zmcdll = ctypes.CDLL('./dlls/zmotion.so')
+    zmcdll = ctypes.CDLL(os.path.join(dll_dir, 'zmotion.so'))
     print("Linux")
 else:
     print("OS Not Supported!!")

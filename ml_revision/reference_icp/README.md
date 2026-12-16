@@ -52,8 +52,8 @@ The adopted policy excludes all 37 reference experiments as additional ML rows
 in every workflow, including BO-augmented training. They remain in experimental
 repeatability analyses and in this composition mapping. Their LSV measurements
 are also excluded from all five averaged ML targets under the adopted policy.
-The revised target review is in `../audits/eta10_reference_exclusion_20261025`;
-Figure 1B/repeatability retain their separate pooling. Shared ICP does not make independently performed
+The revised target review is in `../audits/eta10_reference_exclusion_20261025`.
+The activity comparison and repeatability analyses retain their separate pooling. Shared ICP does not make independently performed
 H/D or LSV measurements identical, and does not authorize changing them.
 
 ## Reproduce

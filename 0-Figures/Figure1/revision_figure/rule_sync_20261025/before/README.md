@@ -1,4 +1,4 @@
-# Figure 1B: reviewed LSV extraction and plotting
+# the activity comparison: reviewed LSV extraction and plotting
 
 Last documentation review: 2026-10-24.
 
@@ -9,7 +9,7 @@ and before/after sample comparisons. The finalized ML input snapshot was NOT
 updated and ML was NOT rerun; it still corresponds to the earlier extraction.
 
 This directory contains per-curve extraction, per-sample statistics, and the
-standalone Figure 1B. It is a reviewable analysis snapshot, not a finalized ML
+standalone activity comparison. It is a reviewable analysis snapshot, not a finalized ML
 training dataset. Raw measurements must remain unchanged. No curves are removed
 by this documentation update.
 
@@ -66,7 +66,7 @@ Run these commands from this directory:
 ```powershell
 python -m unittest test_extract_eta10.py
 python extract_eta10.py
-python plot_figure1b.py
+python plot_activity_comparison.py
 ```
 
 For comparison, append `--compare-afternoon PATH_TO_LSV_METRIC_RECORDS.csv`.
@@ -93,10 +93,10 @@ The counts below come from `extraction_summary.json`, not from plotted markers.
 Source hashes were verified in the saved extraction. No additional iR correction
 was applied and raw files were not modified.
 
-## Figure 1B conventions
+## the activity comparison conventions
 
-- `plot_figure1b.py` combines `eta10_samples.csv` with
-  `figure1b_inputs/original_HD.csv` and `figure1b_inputs/literature.csv`.
+- `plot_activity_comparison.py` combines `eta10_samples.csv` with
+  `comparison_inputs/original_HD.csv` and `comparison_inputs/literature.csv`.
 - H/D values are the original values. Newly added H/D repeats and H/D error bars
   are not included in this figure.
 - Horizontal error bars are sample SD, not SEM. Samples with only one accepted
@@ -119,7 +119,7 @@ was applied and raw files were not modified.
 - The canvas is 16 x 8 inches with Times New Roman text and mathematical
   superscripts/subscripts. Catalyst labels are omitted for later Inkscape
   annotation; SVG text remains editable.
-- `figure1b_outputs/` contains SVG, PDF, PNG, plotted sample values, frontier
+- `comparison_outputs/` contains SVG, PDF, PNG, plotted sample values, frontier
   values, caption and `provenance.json` with input hashes and plotting policies.
 
 ## Pending review: the curves referred to as "74"
@@ -135,7 +135,7 @@ no-crossing curves.
 These 75 curves already contribute nothing to numerical eta10 means or SD.
 They remain in the raw dataset and traceability table. Five sample groups have
 only the no-crossing display fallback after the other metrics are considered.
-Removing those markers from Figure 1B is a plotting change, distinct from
+Removing those markers from the activity comparison is a plotting change, distinct from
 excluding raw measurements from future analyses.
 
 To inspect the current set without changing any files:
@@ -164,7 +164,7 @@ When returning to this issue:
 ## Downstream work, not executed here
 
 The finalized ML workflows retain their earlier input snapshot. This restoration
-updates only Figure 1B and its extraction, not ML or the response letter.
+updates only the activity comparison and its extraction, not ML or the response letter.
 Use one sample-level row for eta10 modelling; keep repeat count and
 experimental SD alongside the mean. Do not treat repeats as independent train
 and test rows, and do not train ordinary eta10 regression on bounds, rising

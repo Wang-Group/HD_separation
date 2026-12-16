@@ -6,6 +6,12 @@ inputs, outputs and reproduction commands; this is not one installable applicati
 
 ## Publication Entry Points
 
+For panel data, start with the [figure and archive map](FIGSHARE_GUIDE.md).
+Fig. 1C uses two screening heat maps, not the pooled LSV repeatability table.
+[Fig. 4A and B](0-Figures/Figure4/curated/figure4_bo_complete_112.csv) use the
+112 BO observations. For the model inputs and held-out predictions, use
+[the ML reporting map](ml_revision/REPORTING_MAP.md).
+
 Use the [Figshare reader guide](FIGSHARE_GUIDE.md) to match archived measurements
 to the paper, including the CAD files, NMR acquisitions and electrode areas.
 The [H/D target table](ml_revision/inputs/reference/original_targets.csv) includes

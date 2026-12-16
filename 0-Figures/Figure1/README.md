@@ -1,6 +1,7 @@
 # LSV Analysis Sources
 
-The assembled **Figure 1** is the platform schematic:
+For Fig. 1C, see [the two heat maps in Figure1.zip](../../FIGSHARE_GUIDE.md).
+The assembled **Figure 1** includes the automated workflow and screening maps:
 [PNG](../manuscript/Figure1.png),
 [PDF](../manuscript/Figure1.pdf).
 
@@ -14,6 +15,6 @@ For the experimental means and SDs on both axes, see the
 Crossing values, estimates and scan limits remain separate; BO-reference
 measurements are retained for experimental repeatability, not averaged ML targets.
 
-`revision_figure/figure1b_outputs/` is a companion comparison using screening
+`revision_figure/comparison_outputs/` is a companion comparison using screening
 H/D coefficients and horizontal activity SDs.
 Required extraction test fixtures remain with the extractor.

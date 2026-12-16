@@ -11,6 +11,7 @@ Run audit_all_data_against_raw.py first.
 
 from __future__ import annotations
 
+import os
 import re
 from pathlib import Path
 
@@ -19,9 +20,7 @@ import pandas as pd
 
 
 ROOT = Path(__file__).resolve().parents[2]
-RAW_ROOT = Path(
-    r"C:\Users\yibinjiang\Desktop\corrected_data_source\0-data-archive\raw_data"
-)
+RAW_ROOT = Path(os.environ.get("HD_RAW_ROOT", ROOT / "raw_data")).expanduser().resolve()
 OUT_DIR = ROOT / "hd_separation_ml" / "data_extraction" / "all_data_raw_audit"
 AUDIT_CSV = OUT_DIR / "all_data_raw_audit.csv"
 OUT_CSV = OUT_DIR / "all_data_anomalies_numeric_raw_lookup.csv"
@@ -145,6 +144,8 @@ def one_row_relation(current: np.ndarray, raw_matrix: np.ndarray) -> str | None:
 
 
 def main() -> None:
+    if not RAW_ROOT.is_dir():
+        raise FileNotFoundError("Set HD_RAW_ROOT to the original raw_data archive.")
     audit = pd.read_csv(AUDIT_CSV)
     targets = audit[
         audit["status"].ne("expected_match")
@@ -158,7 +159,7 @@ def main() -> None:
     rows = []
 
     for _, target in targets.iterrows():
-        current = parse_numeric(Path(target["current_path"]), cache)
+        current = parse_numeric(ROOT / target["current_path"], cache)
         sample = target["sample"]
         data_type = target["data_type"]
         hits = []

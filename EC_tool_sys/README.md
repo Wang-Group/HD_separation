@@ -157,7 +157,7 @@ Current checked-in configs are machine-specific. For example, the repo currently
 - pump COM ports like `COM5`, `COM9`, and `COM11`,
 - gas pump ports like `COM19` to `COM22`,
 - robot / controller IPs in the `192.168.192.x` range,
-- MASsoft installed under `C:\Program Files (x86)\Hiden Analytical\MASsoft10\`.
+- Install MASsoft separately. Set `MASSOFT_TEMPLATE_DIR` to its template directory or pass `template_folder` explicitly.
 
 Update these before running on another workstation.
 
@@ -259,7 +259,7 @@ This repository appears to be a working lab snapshot rather than a cleaned relea
 
 - Several imports point to modules that are not included here.
 - Some package `__init__` files reference files that are not present in the current tree.
-- The repo includes conflict / backup files such as `*_Conflict.py` and `*_Conflict.json`.
+- Use the canonical driver and configuration files in `manager/`. Check connection settings against the installed hardware before running.
 - MASsoft automation uses UI automation plus hard-coded screen coordinates, so changes in resolution, window layout, scaling, or MASsoft version may break it.
 - Corrtest channel addresses and serial numbers are hard-coded in `manager/instrument/corrtest_eight_channel.py`.
 - There is no dry-run or simulator mode in the main workflow scripts.

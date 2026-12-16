@@ -1,4 +1,4 @@
-# Figure 1B: reviewed LSV extraction and plotting
+# the activity comparison: reviewed LSV extraction and plotting
 
 Last documentation review: 2026-10-25.
 
@@ -10,7 +10,7 @@ extraction and classifications only. Figures, ML inputs/results, and the respons
 letter are unchanged in this run. Figure 4 and the recorded BO data are untouched.
 
 This directory contains per-curve extraction, per-sample statistics, and the
-standalone Figure 1B. It is a reviewable analysis snapshot, not a finalized ML
+standalone activity comparison. It is a reviewable analysis snapshot, not a finalized ML
 training dataset. Raw measurements must remain unchanged. No curves are removed
 by this documentation update.
 
@@ -155,16 +155,16 @@ excluded from accepted eta10. No bounds are replaced numerically by 550 mV.
 Source hashes were verified in the saved extraction. No additional iR correction
 was applied and raw files were not modified.
 
-## Saved Figure 1B conventions (not refreshed in this run)
+## Saved the activity comparison conventions (not refreshed in this run)
 
 The saved figure predates the additional estimate register. Its plotting code
 does not yet incorporate the new nearest-point summaries. Review that display
-policy before regenerating Figure 1B; the saved figure must not be presented as
+policy before regenerating the activity comparison; the saved figure must not be presented as
 an updated rendering of this extraction. Accepted eta10 mean/SD inputs did not
 change, but estimate-only marker placement may change in a later figure update.
 
-- `plot_figure1b.py` combines `eta10_samples.csv` with
-  `figure1b_inputs/original_HD.csv` and `figure1b_inputs/literature.csv`.
+- `plot_activity_comparison.py` combines `eta10_samples.csv` with
+  `comparison_inputs/original_HD.csv` and `comparison_inputs/literature.csv`.
 - H/D values are the original values. Newly added H/D repeats and H/D error bars
   are not included in this figure.
 - Horizontal error bars are sample SD, not SEM. Samples with only one accepted
@@ -187,7 +187,7 @@ change, but estimate-only marker placement may change in a later figure update.
 - The canvas is 16 x 8 inches with Times New Roman text and mathematical
   superscripts/subscripts. Catalyst labels are omitted for later Inkscape
   annotation; SVG text remains editable.
-- `figure1b_outputs/` contains SVG, PDF, PNG, plotted sample values, frontier
+- `comparison_outputs/` contains SVG, PDF, PNG, plotted sample values, frontier
   values, caption and `provenance.json` with input hashes and plotting policies.
 
 ## Pending review: the curves referred to as "74"
@@ -205,7 +205,7 @@ reviewed estimates were carried forward and 35 plotted nearest points approved.
 Both these 25 and all approved estimates
 contribute nothing to numerical eta10 means or SD. All raw curves remain in the
 dataset. The saved pre-sync figure still has five no-crossing display fallbacks.
-Removing those markers from Figure 1B is a plotting change, distinct from
+Removing those markers from the activity comparison is a plotting change, distinct from
 excluding raw measurements from future analyses.
 
 To inspect the current set without changing any files:

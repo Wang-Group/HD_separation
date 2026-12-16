@@ -67,7 +67,7 @@ class OverviewTests(unittest.TestCase):
             self.assertAlmostEqual(row['HD_SD'], hd.std(ddof=1))
             self.assertEqual(row['n_HD'], 9 if name == 'Co-Fe' else 8)
         self.assertFalse(any(r['sample'].startswith('reference_') for r in self.rows))
-        raw_hd = pd.read_csv(REPO / '0-Figures/Figure1/revision_figure/figure1b_inputs/original_HD.csv')
+        raw_hd = pd.read_csv(REPO / '0-Figures/Figure1/revision_figure/comparison_inputs/original_HD.csv')
         self.assertEqual(int(original_hd().original_HD_count.sum()), int(raw_hd.original_HD_count.sum()))
 
     def test_figure1_and_overview_use_identical_lsv_values(self):

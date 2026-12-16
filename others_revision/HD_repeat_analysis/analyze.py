@@ -59,8 +59,12 @@ def distribution(rows):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--verify-sources', action='store_true',
-                        help='Read available Z: raw files and compare hashes; no source writes.')
+                        help='Check instrument files under --source-root.')
+    parser.add_argument('--source-root', type=Path, default=HERE / 'data',
+                        help='Extracted HD_measurements directory (contains raw/).')
     args = parser.parse_args()
+    if args.verify_sources and not (args.source_root / 'raw').is_dir():
+        parser.error('--source-root must point to the extracted HD_measurements directory')
     out = HERE / 'tables'
     out.mkdir(exist_ok=True)
     package = json.loads((HERE / 'source_manifest.json').read_text(encoding='utf-8-sig'))
@@ -212,7 +216,7 @@ def main():
         for row in raw_manifest:
             if not row['snapshot'].startswith('raw/') or Path(row['snapshot']).suffix not in {'.json', '.csv'}:
                 continue
-            path = Path(row['source'])
+            path = args.source_root / row['snapshot']
             actual = sha(path) if path.exists() else ''
             checks.append(dict(source=row['source'], snapshot=row['snapshot'],
                                expected_sha256=row['sha256'], actual_sha256=actual,

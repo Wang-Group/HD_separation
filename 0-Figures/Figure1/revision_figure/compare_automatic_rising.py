@@ -22,7 +22,7 @@ METRICS = {
 PROTECTED_DIRS = ('ml_revision', '0-Figures/Figure4',
     'hd_separation_ml/data_extraction/all_data/LSV_repeat',
     'hd_separation_ml/data_extraction/all_data/LSV',
-    '0-Figures/Figure1/revision_figure/figure1b_outputs')
+    '0-Figures/Figure1/revision_figure/comparison_outputs')
 PROTECTED_FILES = ('eta10_curves.csv', 'eta10_samples.csv', 'extraction_summary.json',
     'approved_rising_points.csv', 'approved_additional_estimates.csv', 'extract_eta10.py',
     'reclassify_nearest_as_rising.py', 'lsv_rules.py', 'lsv_noise_exceptions.json')

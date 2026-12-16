@@ -105,5 +105,5 @@ pre-approval review input, not as a current outstanding-candidate list.
 Unit/integration tests and the before/after audit verified all
 accepted crossings and scan boundaries and checked that estimates were never
 pooled into eta10. Raw-data and Figure 4/ML directory content hashes were unchanged.
-The saved Figure 1B still predates this synchronization; its nearest-estimate
+The saved activity comparison still predates this synchronization; its nearest-estimate
 display requires a separate update. No ML was rerun and nothing was committed.

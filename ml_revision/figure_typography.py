@@ -8,6 +8,7 @@ from pathlib import Path
 import argparse
 import json
 import re
+import os
 import shutil
 import subprocess
 
@@ -52,7 +53,7 @@ def inkscape_executable():
     binary = shutil.which('inkscape') or shutil.which('inkscape.com')
     if binary:
         return binary
-    windows = Path('C:/Program Files/Inkscape/bin/inkscape.com')
+    windows = Path(os.environ.get('ProgramFiles', '')) / 'Inkscape/bin/inkscape.com'
     if windows.is_file():
         return str(windows)
     raise FileNotFoundError('Inkscape is required to render the corrected SVG exports.')

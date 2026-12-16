@@ -2,7 +2,7 @@
 
 The plotted means and sample SDs use the updated measurement-level
 H/D table. The selection of catalysts for this plot is unchanged.
-Figure 1B, the LSV SD distribution and this overview share the same
+The activity comparison, the LSV SD distribution and this overview share the same
 `lsv_plot_data.py` aggregation. No special Co-V11 selection override remains.
 
 ## Figure and counts
@@ -42,11 +42,11 @@ Co-V11 has two rising estimates and one nearest estimate under the uniform
 rule, giving 16.44 +/- 13.18 mV; its fourth curve has no accepted result.
 Its measured-eta10 fields remain blank.
 
-## Difference from Figure 1B
+## Difference from the activity comparison
 
-Both figures have identical numerical LSV means/SDs before Figure 1B's
+Both figures have identical numerical LSV means/SDs before the activity comparison's
 display-only clipping. This overview uses retained H/D repeat means and SDs.
-The companion Figure 1B uses reviewed screening and BO values without
+The activity comparison uses reviewed screening and BO values without
 supplementary H/D repeats or vertical error bars.
 Both use the same recipe aliases, without duplicate catalyst entries.
 
@@ -70,7 +70,7 @@ editing occurs.
 - `recipe_evidence.json`, `audit_recipes.py`: same-recipe identity evidence.
   Rechecking external source files requires `--source-root`; plotting does not.
 - `CoFe_curve_audit.csv`, `CoFe_HD_audit.csv`: individual-value checks.
-- `test_overview.py`: pooling, current automatic cutoff and Figure 1B agreement.
+- `test_overview.py`: pooling, current automatic cutoff and the activity comparison agreement.
 
 ## Response reproducibility overview
 

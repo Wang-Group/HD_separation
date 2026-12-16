@@ -119,9 +119,9 @@ def main():
         HD_SD_catalysts=sum(r['HD_SD'] is not None for r in rows),
         policy='Union of catalysts with an eta10 SD, estimate-potential SD, or H/D SD. '
         'Crossing means are preferred; estimates are only used without accepted crossings and are labelled separately. '
-        'Audited same-recipe measurements pooled once using the same LSV aggregation as Figure 1B. '
+        'Audited same-recipe measurements pooled once using the same LSV aggregation as the activity comparison. '
         'H/D means and SDs use adopted individual coefficients, including recalculated initial measurements. '
-        'The companion Figure 1B excludes supplementary H/D repeats. '
+        'The activity comparison excludes supplementary H/D repeats. '
         'Uncapped means and sample SDs. No Pareto analysis or ML.')
     (HERE / 'summary.json').write_text(json.dumps(summary, indent=2)+'\n', encoding='utf-8')
     assert before == {**input_hashes(), 'HD_statistics': hashlib.sha256(HD_SOURCE.read_bytes()).hexdigest()}

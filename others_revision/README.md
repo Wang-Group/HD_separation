@@ -40,7 +40,7 @@ running analyses; omit `--check` to refresh it after an intentional export.
 | Hiden hydrogen control | `mass_spectrometry/analyze.py`, `mass_spectrometry/plot_response.py` | `mass_spectrometry/outputs/interference_sensitivity/hiden_hydrogen_control.*` |
 | H3 interference sensitivity | `mass_spectrometry/interference_sensitivity.py` | `mass_spectrometry/outputs/interference_sensitivity/h3_separation_sensitivity.*` and CSVs |
 | ML figures and tables | Separate finalized three-repeat package | `../ml_revision/FIGURE_INDEX.json` and `../ml_revision/REPORTING_MAP.md` |
-| Figure 1B and LSV repeatability | Separate LSV extraction/plotting workflow | `../0-Figures/Figure1/revision_figure/` |
+| Activity comparison and LSV repeatability | Separate LSV extraction/plotting workflow | `../0-Figures/Figure1/revision_figure/` |
 | LSV repeatability | `LSV_repeat_analysis/plot_and_tables.py` | `LSV_repeat_analysis/figures/lsv_repeatability.*` |
 | H/D repeatability | `HD_repeat_analysis/analyze.py`, `HD_repeat_analysis/plot_distribution.py` | `HD_repeat_analysis/figures/HD_repeatability_distribution.*` |
 | Reproducibility overview | `reproducibility_overview/build_overview.py` | `reproducibility_overview/reproducibility_overview.*` |
@@ -64,7 +64,7 @@ run by the NMR/MS runner above. See its README for reproduction.
 `HD_repeat_analysis/` reviews the adopted H/D measurement-level coefficients,
 with an Arial SD histogram and cumulative distribution, source-linked tables and a proposed
 SI paragraph. Technical MS injections are kept distinct from repeat
-measurements. Its standalone scripts do not update Figure 1B, ML labels or
+measurements. Its standalone scripts do not update the activity comparison, ML labels or
 working documents, and are not part of the NMR/MS runner above.
 
 ## Combined Reproducibility Overview
@@ -73,8 +73,7 @@ working documents, and are not part of the NMR/MS runner above.
 for catalysts with either SD, its complete numerical point table and explicit
 missing-coordinate flags. It uses the two repeatability folders above without
 changing raw measurements. Run its standalone `build_overview.py` to reproduce
-the overview in Arial. It uses the same recipe-based pooling and LSV means/SDs as Figure
-1B. The three estimate-only means are labelled separately from eta10.
+the overview in Arial. It uses the same recipe-based pooling and LSV means/SDs as the activity comparison. The three estimate-only means are labelled separately from eta10.
 See its README for counts, recipe checks, reproduction order and evidence.
 
 ## NMR Definition and Limits

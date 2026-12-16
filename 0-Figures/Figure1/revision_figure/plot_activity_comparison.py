@@ -11,8 +11,8 @@ from matplotlib.lines import Line2D
 from lsv_plot_data import load_data, original_hd, input_hashes
 
 HERE = Path(__file__).resolve().parent
-INPUT = HERE / 'figure1b_inputs'
-OUT = HERE / 'figure1b_outputs'
+INPUT = HERE / 'comparison_inputs'
+OUT = HERE / 'comparison_outputs'
 LOW, HIGH = 10., 550.
 PALETTE = ['#2ca9df','#f3b61f','#6f2dbd','#d64f1a','#e4ce20','#db7eb3',
            '#7e8ce8','#9b5d16','#2bd8c4','#3447b5','#b3b66d','#df70b8','#43cba5','#8ecf6b']
@@ -114,7 +114,7 @@ def main():
                for text in legend.get_texts()), 'Legend text exceeds frame'
     assert legend_box.y0 > ax.transData.transform((HIGH,14.5))[1] + 7, 'Legend obscures highest literature point'
     for suffix in ['png','pdf','svg']:
-        fig.savefig(OUT/('Figure1B-revision.'+suffix),dpi=250,facecolor='white')
+        fig.savefig(OUT/('activity_separation_comparison.'+suffix),dpi=250,facecolor='white')
     plt.close(fig)
     info=dict(plotted_samples=len(data),excluded_samples=len(excluded),
               metrics=data.metric.value_counts().to_dict(),frontier_samples=stars['sample'].tolist(),
@@ -128,7 +128,7 @@ def main():
               literature_identity_note='Catalyst labels omitted for manual annotation in Inkscape.',
               input_sha256={**input_hashes(), **{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [Path(__file__), *INPUT.glob('*.csv')]}})
     (OUT/'provenance.json').write_text(json.dumps(info,indent=2),encoding='utf-8')
-    (OUT/'caption.txt').write_text('Figure 1B. Reviewed H/D separation coefficients versus reviewed LSV overpotential. '
+    (OUT/'caption.txt').write_text('Activity and separation. Reviewed H/D separation coefficients versus reviewed LSV overpotential. '
         'Horizontal bars show mean +/- sample SD of accepted eta10 measurements (n >= 2). '
         'Diamonds denote mean rising/nearest-point estimates for samples without accepted eta10 and are not measured eta10; their bars, where present, are estimate SDs. '
         'Scan-only samples are shown at their furthest tested limit, not as averaged eta10. '

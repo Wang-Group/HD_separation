@@ -11,7 +11,7 @@ class PlotDataTests(unittest.TestCase):
     def setUpClass(cls):
         cls.curves, stats = load_data()
         cls.stats = stats.set_index('sample')
-        cls.figure = pd.read_csv(HERE/'figure1b_outputs/plotted_samples.csv').set_index('sample')
+        cls.figure = pd.read_csv(HERE/'comparison_outputs/plotted_samples.csv').set_index('sample')
         cls.overview = pd.read_csv(REPO/'others_revision/reproducibility_overview/overview_points.csv').set_index('sample')
 
     def test_curve_counts_and_means(self):
@@ -31,7 +31,7 @@ class PlotDataTests(unittest.TestCase):
         self.assertEqual(row.n_eta10, 10)
         self.assertNotIn('reference_Co-Fe', self.stats.index)
         hd = original_hd().set_index('sample')
-        raw = pd.read_csv(HERE/'figure1b_inputs/original_HD.csv').set_index('sample')
+        raw = pd.read_csv(HERE/'comparison_inputs/original_HD.csv').set_index('sample')
         for alias, sample in ALIASES.items():
             source = raw.loc[[sample, alias]]
             self.assertAlmostEqual(hd.loc[sample,'original_HD_coefficient'], np.average(source.original_HD_coefficient,weights=source.original_HD_count))
@@ -91,7 +91,7 @@ class PlotDataTests(unittest.TestCase):
         source = self.stats.loc[self.stats.n_eta10.ge(2)]
         self.assertEqual(set(sd.index),set(source.index))
         np.testing.assert_allclose(sd.eta10_SD_mV,source.loc[sd.index,'eta10_SD_mV'])
-        info = json.loads((HERE/'figure1b_outputs/provenance.json').read_text())
+        info = json.loads((HERE/'comparison_outputs/provenance.json').read_text())
         self.assertEqual(info['figure_size_inches'],[16,8])
         self.assertEqual(info['display_window'],[10,550])
 

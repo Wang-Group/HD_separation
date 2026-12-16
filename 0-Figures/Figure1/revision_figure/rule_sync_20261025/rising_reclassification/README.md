@@ -81,5 +81,5 @@ and Arial. Extraction itself uses the Python standard library.
 - `before/`: preserved pre-reclassification records and review figures.
 
 The updated PDFs and overview PNGs are in `../../estimate_categories_review/`.
-Figure 1B, Figure 4/BO, raw data and ML inputs/results were not changed. No ML
+the activity comparison, Figure 4/BO, raw data and ML inputs/results were not changed. No ML
 was rerun and nothing was committed.

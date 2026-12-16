@@ -1,5 +1,16 @@
 # Electrochemical Data and Extraction
 
+Use [the LSV manifest and measurements](data_extraction/all_data/LSV_repeat/README.md)
+for the publication analysis. The extraction notebook and raw-archive audits
+are optional provenance checks, not prerequisites for fitting the models.
+
+- Run `data_extraction.ipynb` from its directory in a scratch copy. Set
+  `HD_EXTRACTION_ROOT` to the original input directory containing the batch folders.
+- Set `HD_RAW_ROOT` to the original `raw_data` directory to repeat the two
+  `audit_*.py` checks. In the audit CSVs, current files are relative to the
+  repository root; mapping and raw files are relative to that archive.
+  The complete working archive is not part of the software distribution.
+
 **For the reported machine-learning results, use [ml_revision](../ml_revision/README.md).**
 That package contains the correlation-aware 30-descriptor workflow, three-repeat
 nested validation, saved folds and seeds, predictions, SHAP and no-fit checks.

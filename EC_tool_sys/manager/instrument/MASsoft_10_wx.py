@@ -19,9 +19,9 @@ class MASS_wx:
 
     def __init__(self, app_path: str, logger: logging.Logger):
         # initialize the object
-        self.app_path = app_path
+        self.app_path = os.path.expandvars(app_path)
         self.logger = logger
-        self.mass = Application(backend='uia').connect(path=app_path)
+        self.mass = Application(backend='uia').connect(path=self.app_path)
         # Select the mass window
         self.mass_win = self.find_window_by_regex()
         self.mass_win.set_focus()
@@ -208,7 +208,7 @@ class MASS:
     def __init__(self, 
                  HOST: str = "192.168.192.28",
                  PORT: int = 5026, 
-                 template_folder: str = r"C:\\Users\Admin\Documents\\Hiden Analytical\\MASsoft10\\",
+                 template_folder: str = None,
                  template_file: str = "template.exp") -> None:
                  
         """
@@ -222,7 +222,10 @@ class MASS:
         # initialize the params
         self.HOST = HOST
         self.PORT = PORT
-        self.template_folder = template_folder
+        self.template_folder = template_folder or os.environ.get(
+            "MASSOFT_TEMPLATE_DIR",
+            os.path.expanduser("~/Documents/Hiden Analytical/MASsoft10"),
+        )
         self.template_file = template_file
         # establish the communication
         self.s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
@@ -300,7 +303,7 @@ class MASS:
         start to run a mass spec file
         """
         # get the path of the template 
-        file_path = self.template_folder + self.template_file
+        file_path = os.path.join(self.template_folder, self.template_file)
         # open the file and start mass 
         self.open_file(file_path)
         self.start_mass()

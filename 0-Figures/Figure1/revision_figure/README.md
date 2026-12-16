@@ -83,12 +83,12 @@ Its data include the audited same-recipe reference measurements. Display clippin
 does not change the numerical means or SDs. Estimates, limits and unassigned
 results remain distinct from eta10 and do not enter the measured-catalyst frontier.
 
-`plot_figure1b.py` and `figure1b_outputs/` provide the companion comparison with
+`plot_activity_comparison.py` and `comparison_outputs/` provide the companion comparison with
 screening H/D coefficients and horizontal LSV SD only. The historical filename
-`figure1b_inputs/original_HD.csv` distinguishes screening values from later
+`comparison_inputs/original_HD.csv` distinguishes screening values from later
 repeat means. It includes 561 recalculated screening values without
 changes to the BO records or activity data. Run
-`python plot_figure1b.py` to rebuild this comparison. These files do not regenerate
+`python plot_activity_comparison.py` to rebuild this comparison. These files do not regenerate
 the comparison with repeatability statistics on both axes. The shared crossing means
 and SDs come from the same per-curve extraction.
 

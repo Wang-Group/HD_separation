@@ -1,4 +1,4 @@
-"""One curve-level aggregation for Figure 1B and repeatability plots.
+"""One curve-level aggregation for the activity comparison and repeatability plots.
 
 Extraction records remain untouched. Pool only the audited same-recipe
 labels; keep crossings, estimates, and bounds in separate numerical fields.
@@ -97,7 +97,7 @@ def load_data():
 
 
 def original_hd():
-    data = pd.read_csv(HERE / 'figure1b_inputs/original_HD.csv')
+    data = pd.read_csv(HERE / 'comparison_inputs/original_HD.csv')
     for alias, sample in ALIASES.items():
         source = data.loc[data['sample'].isin([sample, alias])]
         assert len(source) == 2
