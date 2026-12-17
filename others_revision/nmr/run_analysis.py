@@ -214,7 +214,7 @@ def calculate(rows,meta):
                              'ACME_comparator':'Robustness check only; response figures and tables use saved_1r.',
                              'uncertainty':'50000 shared sequential Student-t calibration draws; reading intervals additionally assume residual-based independent errors once per uniqueFID. Preparation/systematic phase/stock purity uncertainty excluded.',
                              'standard_truth':'nominal stock volume labels with prior approximate volume-to-atom mixing convention',
-                             'stage1_2':'User confirmed independently measured pure-water record represents stage1 feed; stage2 directly receives product1 without dilution and reuses its NMR, not an independent measurement.'},
+                             'stage1_2':'The independently measured natural-water spectrum represents the Stage 1 feed. Stage 2 received the Stage 1 product without dilution and uses the same spectrum.'},
                 qc=meta)
     dump('migration_results.json',result)
     csvout('sample_concentrations.csv',concentrations);csvout('enrichment_comparison.csv',pairs)

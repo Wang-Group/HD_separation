@@ -1,5 +1,6 @@
 import unittest
 from extract_eta10 import approved_selection, load_approvals, load_curve, RAW, read_csv, select
+from lsv_rules import choose_latest, rising_candidates
 
 
 class ExtractionTests(unittest.TestCase):
@@ -97,37 +98,34 @@ class EstimateTests(unittest.TestCase):
     def test_all_35_reviewed_points_are_registered_exactly(self):
         from extract_eta10 import HERE
         reviewed = read_csv(HERE / 'rule_sync_20261025/nearest_point_review/plotted_candidates.csv')
-        previous = {r['curve_id']: r for r in read_csv(
-            HERE / 'rule_sync_20261025/rising_reclassification/before/approved_additional_estimates.csv')}
         updates = {r['curve_id']: r for r in read_csv(
             HERE / 'rule_sync_20261025/rising_reclassification/approved_reassignments.csv')}
         approved = load_approvals()
         self.assertEqual(len(reviewed), 35)
         for row in reviewed:
-            decision = previous[row['curve_id']]
-            self.assertEqual(decision['estimate_type'], 'nearest_point_estimate')
-            self.assertEqual(decision['raw_line'], row['raw_line'])
-            self.assertEqual(decision['sha256'], row['sha256'])
-            self.assertEqual(float(decision['expected_potential_mV']), float(row['candidate_potential_mV']))
-            self.assertEqual(float(decision['expected_j_mA_cm2']), float(row['candidate_j_mA_cm2']))
             current = approved[row['curve_id']]
             update = updates.get(row['curve_id'])
+            self.assertEqual(current['sha256'], row['sha256'])
             if update:
                 self.assertEqual(current['estimate_type'], 'rising_point')
                 self.assertEqual(current['raw_line'], update['raw_line'])
+                self.assertEqual(update['previous_raw_line'], row['raw_line'])
+                self.assertEqual(float(update['previous_potential_mV']), float(row['candidate_potential_mV']))
+                self.assertEqual(float(update['previous_j_mA_cm2']), float(row['candidate_j_mA_cm2']))
             else:
-                self.assertEqual(current, decision)
+                self.assertEqual(current['estimate_type'], 'nearest_point_estimate')
+                self.assertEqual(current['raw_line'], row['raw_line'])
+                self.assertEqual(float(current['expected_potential_mV']), float(row['candidate_potential_mV']))
+                self.assertEqual(float(current['expected_j_mA_cm2']), float(row['candidate_j_mA_cm2']))
 
 
 class LatestRisingTests(unittest.TestCase):
     def test_largest_potential_not_closest_current(self):
-        from reclassify_nearest_as_rising import choose_latest
         candidates = [dict(potential_mV=20, j_mA_cm2=-10.01),
                       dict(potential_mV=120, j_mA_cm2=-18)]
         self.assertEqual(choose_latest(candidates), candidates[1])
 
     def test_later_point_outside_window_is_not_eligible(self):
-        from reclassify_nearest_as_rising import choose_latest
         candidates = [dict(potential_mV=20, j_mA_cm2=-12),
                       dict(potential_mV=120, j_mA_cm2=-20),
                       dict(potential_mV=220, j_mA_cm2=-10)]
@@ -135,14 +133,12 @@ class LatestRisingTests(unittest.TestCase):
 
     def test_monotonic_curve_has_no_rising_candidate(self):
         import numpy as np
-        from reclassify_nearest_as_rising import rising_candidates, choose_latest
         eta = np.arange(0, 301, 2)
         self.assertEqual(rising_candidates(eta, -12 - .1 * eta), [])
         self.assertIsNone(choose_latest([]))
 
     def test_all_reassignments_use_latest_eligible_point(self):
         from extract_eta10 import HERE
-        from reclassify_nearest_as_rising import rising_candidates, choose_latest
         records = {r['curve_id']: r for r in read_csv(RAW / 'manifest.csv')}
         updates = read_csv(HERE / 'rule_sync_20261025/rising_reclassification/approved_reassignments.csv')
         self.assertEqual(len(updates), 39)

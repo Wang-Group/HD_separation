@@ -1,17 +1,14 @@
 # Reviewed Raw LSV Curves
 
-This directory contains 1,582 byte-preserved TXT files across 677
-sample/same-recipe groups: 669 original curves,
-733 supplementary repeats, 143 historical archive curves,
-and 37 historical same-recipe reference measurements.
-The analysis includes 48 original curves restored on 2026-10-24.
-Ag-Ce and Mo-Mg retain only the numerically identical 168-archive
-versions; their original copies were not added again. Co-Fe32 retains its
-reference_Co-Fe grouping. Restoration records and the previous manifest are in
-`0-Figures/Figure1/revision_figure/restoration_20261024` at repository root.
-The 68 all-above-target curves excluded from Figure 1 are included here.
-Figure-specific selection does not determine raw-data inclusion and must be
-applied separately downstream, without removing these raw measurements.
+The 1,582 TXT files cover 677 sample and same-recipe groups. They comprise
+669 original scans, 733 supplementary repeats, 143 additional archived scans
+and 37 same-recipe reference measurements. The manifest identifies the
+retained Ag-Ce and Mo-Mg scans and assigns Co-Fe32 to `reference_Co-Fe`.
+
+For Supplementary Fig. 11, start with `manifest.csv` and the
+[LSV extraction rules](../../../../0-Figures/Figure1/revision_figure/README.md).
+For the 168 individual scans used in Fig. 1C, see `Figure1C_LSV/scan_index.csv`
+in `Figure1.zip` on Figshare.
 
 ## Organization
 
@@ -22,19 +19,14 @@ applied separately downstream, without removing these raw measurements.
 - `manifest.csv`: relative source paths, curve identities, units, area evidence,
   and SHA256 checksums. No local absolute paths are included.
 
-Existing file numbers are preserved and may have gaps after exclusions.
-Repeat numbering does not by itself establish independent-electrode counts.
-The folder includes retained original curves; do not blindly concatenate it
-with the neighboring historical `LSV` directory and count those files twice.
+File numbers follow the original acquisition sequence. Use the manifest
+and curve IDs to identify distinct scans across directories. A scan count
+alone does not establish the number of independently prepared electrodes.
 
 ## Units and Area
 
 All TXT bytes, values and acquisition headers are unchanged.
-The 144 files marked `-2cm2` retain that confirmed area annotation;
-the plotting-only division by two has NOT been applied to the raw files.
+The 144 files marked `-2cm2` retain their area annotation and unscaled readings.
 Check the exported unit before area normalization: an already normalized
 current density must not be divided by area again. Absence of the suffix
 does not independently establish a 1 cm2 electrode area.
-
-No eta10 extraction, current scaling, fitting or machine learning is performed
-by this export. The original raw inputs are not modified.

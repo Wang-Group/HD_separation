@@ -2,8 +2,8 @@
 
 This folder contains the Hiden calibration and H2-only control data, the
 matched mass-3 response comparison, and the conditional H3 sensitivity calculation.
-The nine-fit summaries and Linglu/FeNi instrument-comparison source data are
-maintained separately by Wang Xue and are not part of this repository package.
+For the FeNi comparison between Hiden and Linglu, see the
+`Supplementary Fig. 6` sheet in the paper's Source Data workbook.
 
 ## Input
 

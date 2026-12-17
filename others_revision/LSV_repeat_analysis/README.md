@@ -13,10 +13,10 @@ the single documented Co-Ce repeat4 noise exception.
 - 221/348 (63.51%) have SD <=30 mV; 286/348 (82.18%) have SD <=50 mV.
 - Eleven catalysts have SD >100 mV. None were removed to narrow the distribution.
 
-Means and sample SDs use uncapped crossing values and the n-1 denominator.
-Rising/nearest estimates, scan limits and unassigned results never enter eta10
-means or SDs. This is across-measurement variability, not SEM or proof of
-independently prepared triplicates. Acquisition conditions may differ.
+Means and sample SDs use the uncapped crossing values, with n-1 as the SD
+denominator. The extraction tables report rising-point estimates, nearest
+points and scan limits separately. SD describes variation across measurements,
+which can differ in acquisition conditions.
 
 ## Files and reproduction
 

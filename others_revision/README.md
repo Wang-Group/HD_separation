@@ -1,13 +1,8 @@
-# Other Revision Analyses
+# NMR, mass spectrometry and repeatability analyses
 
-Assets are named by analysis content, independently of manuscript, SI and response-letter numbering.
+This directory contains the NMR calibration and enrichment analysis, the
+mass spectrometry controls and the scripts for Supplementary Figs. 11–13.
 
-This package reproduces the adopted NMR quantification and mass-spectrometry
-control figures and tables, plus the LSV/H-D repeatability analyses.
-Each analysis contains its required inputs, scripts and scientific outputs.
-
-The package does not modify raw files, H/D labels, LSV selections, ML fits,
-the manuscript, or the response document when run.
 
 ## Reproduce
 
@@ -45,27 +40,16 @@ running analyses; omit `--check` to refresh it after an intentional export.
 | H/D repeatability | `HD_repeat_analysis/analyze.py`, `HD_repeat_analysis/plot_distribution.py` | `HD_repeat_analysis/figures/HD_repeatability_distribution.*` |
 | Reproducibility overview | `reproducibility_overview/build_overview.py` | `reproducibility_overview/reproducibility_overview.*` |
 
-The table above defines this package's reproduction scope; it is not a
-complete source-data archive for every figure in the response letter.
+## Repeatability analyses
 
-Document figure, table and citation numbering is maintained outside this package.
+Run these analyses separately from the NMR and mass spectrometry workflow.
 
-## LSV Repeatability
+- [LSV repeatability](LSV_repeat_analysis/README.md): use crossing-derived
+  overpotentials for the SD distribution in Supplementary Fig. 11.
+- [H/D repeatability](HD_repeat_analysis/README.md): use one coefficient per
+  measurement for Supplementary Fig. 12. Technical injections from the same
+  measurement contribute to that coefficient.
 
-`LSV_repeat_analysis/` contains the Arial SD-distribution figure,
-extraction-table inputs, reproduction scripts and proposed SI/MS
-integration notes. It reuses the existing Figure 1 extraction without changing
-raw curves, extraction rules or ML results.
-This analysis is not
-run by the NMR/MS runner above. See its README for reproduction.
-
-## H/D Repeatability
-
-`HD_repeat_analysis/` reviews the adopted H/D measurement-level coefficients,
-with an Arial SD histogram and cumulative distribution, source-linked tables and a proposed
-SI paragraph. Technical MS injections are kept distinct from repeat
-measurements. Its standalone scripts do not update the activity comparison, ML labels or
-working documents, and are not part of the NMR/MS runner above.
 
 ## Combined Reproducibility Overview
 
@@ -97,8 +81,7 @@ stated volume-mixing approximation.
 
 The outputs retain ACME and integration-window/standard-exclusion checks
 separately as robustness diagnostics. They are not substituted for the adopted
-saved-phase concentrations, response figures or tables. Superseded recipes
-and prior manuscript concentration tables are not used by this package.
+saved-phase concentrations, response figures or tables.
 
 Uncertainty uses 50,000 shared sequential Student-t calibration draws, seed
 20261023, with the reading component drawn once per unique FID. These are

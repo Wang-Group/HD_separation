@@ -71,9 +71,9 @@ the saved data without changing the extraction. `plot_estimate_categories.py`
 produces the separately labelled estimate and unassigned-curve illustrations.
 The CSVs are the numerical source, not a separately formatted workbook.
 
-The automatic extractor does not use the approval registers. The registers,
-`rule_sync_20261025/` and `automatic_rising_review_20261025/` retain test fixtures
-for raw-point and classification regression checks, not alternate published results.
+The regression tests check the automatic selections in `eta10_curves.csv`
+against the raw scans. The point registers document individual selections;
+the automatic extractor runs directly on the scans.
 
 ## Plotting and ML
 

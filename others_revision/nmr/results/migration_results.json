@@ -539,7 +539,7 @@
       "stage": 1,
       "feed_directory_batch": null,
       "fid_sha256": "15c2b3323062f1ad86df306f1bb05d98864e55c1f7e4df179c44c40a5c7a027a",
-      "feed_basis": "Independent pure-water NMR; identity via original DOCX embedded FID; user confirms representation of stage1 feed",
+      "feed_basis": "Independent pure-water NMR used for the Stage 1 feed; identity verified from the FID embedded in the original DOCX",
       "saved_1r_ratio": 0.3245736100134768,
       "saved_1r_D_percent": 0.014980914215298544,
       "saved_1r_calibration_95_low": 0.014860593248466851,
@@ -594,7 +594,7 @@
       "saved_1r_product_D_percent": 0.08197753127207906,
       "ACME_product_D_percent": 0.08178411356941495,
       "feed_directory_batch": null,
-      "feed_basis": "Independent pure-water NMR; identity via original DOCX embedded FID; user confirms representation of stage1 feed",
+      "feed_basis": "Independent pure-water NMR used for the Stage 1 feed; identity verified from the FID embedded in the original DOCX",
       "saved_1r_feed_D_percent": 0.014980914215298544,
       "saved_1r_E": 5.472131412938966,
       "saved_1r_E_feed_nonpositive_draws": 1,
@@ -2442,7 +2442,7 @@
     "ACME_comparator": "Robustness check only; response figures and tables use saved_1r.",
     "uncertainty": "50000 shared sequential Student-t calibration draws; reading intervals additionally assume residual-based independent errors once per uniqueFID. Preparation/systematic phase/stock purity uncertainty excluded.",
     "standard_truth": "nominal stock volume labels with prior approximate volume-to-atom mixing convention",
-    "stage1_2": "User confirmed independently measured pure-water record represents stage1 feed; stage2 directly receives product1 without dilution and reuses its NMR, not an independent measurement."
+    "stage1_2": "The independently measured natural-water spectrum represents the Stage 1 feed. Stage 2 received the Stage 1 product without dilution and uses the same spectrum."
   },
   "qc": [
     {
@@ -3278,7 +3278,7 @@
       "stage": 1,
       "feed_directory_batch": null,
       "source": "inputs/feed_stage1_water",
-      "feed_basis": "Independent pure-water NMR; identity via original DOCX embedded FID; user confirms representation of stage1 feed",
+      "feed_basis": "Independent pure-water NMR used for the Stage 1 feed; identity verified from the FID embedded in the original DOCX",
       "fid_sha256": "15c2b3323062f1ad86df306f1bb05d98864e55c1f7e4df179c44c40a5c7a027a",
       "saved_real_sha256": "7967d29d43dbce9b83839d522f7ca290be03e125e63f2f052aa802c6212af619",
       "reference_center_original_ppm": 2.7860176266189036,

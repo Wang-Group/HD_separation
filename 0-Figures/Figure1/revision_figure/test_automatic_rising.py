@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from compare_automatic_rising import automatic_selection, summarize
+from lsv_rules import automatic_selection
 
 
 class AutomaticRisingTests(unittest.TestCase):
@@ -76,16 +76,31 @@ class AutomaticRisingTests(unittest.TestCase):
         self.assertIn('reversal', out['detector_diagnostic'])
 
     def test_summary_never_pools_estimates_or_bounds_with_eta10(self):
-        rows = [dict(sample='test', status='eta10_crossing', eta10_mV=100),
-                dict(sample='test', status='eta10_crossing', eta10_mV=120),
-                dict(sample='test', status='rising_point', rising_point_potential_mV=200),
-                dict(sample='test', status='nearest_point_estimate', nearest_point_potential_mV=10),
-                dict(sample='test', status='scan_limit', scan_limit_mV=550)]
-        out = summarize(rows)['test']
-        self.assertEqual((out['n_eta10'], out['eta10_mean_mV']), (2, 110))
-        self.assertAlmostEqual(out['eta10_SD_mV'], np.sqrt(200))
-        self.assertEqual(out['rising_point_mean_mV'], 200)
-        self.assertIsNone(out['rising_point_SD_mV'])
+        from collections import defaultdict
+        from extract_eta10 import HERE, read_csv
+        groups = defaultdict(list)
+        for row in read_csv(HERE / 'eta10_curves.csv'):
+            groups[row['sample']].append(row)
+        samples = read_csv(HERE / 'eta10_samples.csv')
+        self.assertEqual(set(groups), {row['sample'] for row in samples})
+        for out in samples:
+            group = groups[out['sample']]
+            for status, field, prefix, count in (
+                ('eta10_crossing', 'eta10_mV', 'eta10', 'n_eta10'),
+                ('rising_point', 'rising_point_potential_mV', 'rising_point', 'n_rising_points'),
+                ('nearest_point_estimate', 'nearest_point_potential_mV', 'nearest_point', 'n_nearest_point_estimates'),
+            ):
+                values = [float(r[field]) for r in group if r['status'] == status]
+                self.assertEqual(int(out[count]), len(values))
+                for suffix, expected in (
+                    ('mean_mV', np.mean(values) if values else None),
+                    ('SD_mV', np.std(values, ddof=1) if len(values) > 1 else None),
+                ):
+                    value = out[f'{prefix}_{suffix}']
+                    if expected is None:
+                        self.assertEqual(value, '')
+                    else:
+                        self.assertAlmostEqual(float(value), expected)
 
 
 class NoiseExceptionTests(unittest.TestCase):
@@ -126,21 +141,17 @@ class NoiseExceptionTests(unittest.TestCase):
         with self.assertRaises(AssertionError):
             apply_noise_exception(automatic_selection(eta, j), eta, j, exception)
 
-    def test_shared_rule_matches_frozen_automatic_proposal(self):
+    def test_shared_rule_matches_recorded_automatic_selections(self):
         from extract_eta10 import HERE, RAW, load_curve, read_csv
         records = {r['curve_id']: r for r in read_csv(RAW / 'manifest.csv')}
-        proposal = read_csv(HERE / 'automatic_rising_review_20261025/proposed_curves.csv')
-        self.assertEqual(len(proposal), 1583)
-        historical_only = {p['curve_id'] for p in proposal} - set(records)
-        self.assertEqual(historical_only, {'648af6d0e0b77be8985b96e44bf0195daa2690cbbdbf2ba98fd85ca707891c8a'})
-        self.assertEqual(len(records), 1582)
-        for row in proposal:
-            if row['curve_id'] in historical_only:
-                continue
+        curves = read_csv(HERE / 'eta10_curves.csv')
+        self.assertEqual(len(curves), 1582)
+        self.assertEqual({r['curve_id'] for r in curves}, set(records))
+        for row in curves:
             _, eta, j, _, _, _ = load_curve(records[row['curve_id']])
             decision = automatic_selection(eta, j)
-            self.assertEqual(decision['status'], row['status'])
-            for key, field in (('potential_mV', 'selected_potential_mV'), ('j_mA_cm2', 'selected_j_mA_cm2')):
+            self.assertEqual(decision['status'], row['automatic_status'])
+            for key, field in (('potential_mV', 'automatic_potential_mV'), ('j_mA_cm2', 'automatic_j_mA_cm2')):
                 if row[field] == '':
                     self.assertIsNone(decision[key])
                 else:
