@@ -38,7 +38,7 @@ data. Details and checks are in [ml_revision/README.md](ml_revision/README.md).
 | H/D replicate data, SD distribution and figures | `others_revision/HD_repeat_analysis/` |
 | Recipe pooling evidence and joint mean/SD table | `others_revision/reproducibility_overview/` |
 
-There are 1,583 LSV files: 1,105 accepted crossings, 64 rising-point estimates,
+There are 1,582 LSV files: 1,104 accepted crossings, 64 rising-point estimates,
 seven nearest-point estimates, 382 scan limits and 25 unassigned no-crossing
 curves. These are curve counts, not ML sample counts. Crossings alone enter
 experimental eta10 means and SDs; estimates and limits retain separate fields.

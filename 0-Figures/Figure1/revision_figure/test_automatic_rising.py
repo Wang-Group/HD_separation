@@ -131,7 +131,12 @@ class NoiseExceptionTests(unittest.TestCase):
         records = {r['curve_id']: r for r in read_csv(RAW / 'manifest.csv')}
         proposal = read_csv(HERE / 'automatic_rising_review_20261025/proposed_curves.csv')
         self.assertEqual(len(proposal), 1583)
+        historical_only = {p['curve_id'] for p in proposal} - set(records)
+        self.assertEqual(historical_only, {'648af6d0e0b77be8985b96e44bf0195daa2690cbbdbf2ba98fd85ca707891c8a'})
+        self.assertEqual(len(records), 1582)
         for row in proposal:
+            if row['curve_id'] in historical_only:
+                continue
             _, eta, j, _, _, _ = load_curve(records[row['curve_id']])
             decision = automatic_selection(eta, j)
             self.assertEqual(decision['status'], row['status'])

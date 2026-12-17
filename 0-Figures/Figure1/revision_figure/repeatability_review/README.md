@@ -1,10 +1,10 @@
 # Eta10 repeatability: descriptive review
 
-Distribution of sample standard deviations of accepted crossing-based eta10 values for 349 sample groups with at least two measurements. SD was calculated with the n-1 denominator from uncapped per-curve values; each sample group contributes one SD. Median SD: 24.01 mV; interquartile range: 11.08-40.85 mV; mean SD: 31.32 mV. All retained high-SD groups are included. The left panel uses 10-mV histogram bins; the right panel shows the empirical cumulative distribution.
+Distribution of sample standard deviations of accepted crossing-based eta10 values for 348 sample groups with at least two measurements. SD was calculated with the n-1 denominator from uncapped per-curve values; each sample group contributes one SD. Median SD: 23.99 mV; interquartile range: 11.02-40.73 mV; mean SD: 31.25 mV. All retained high-SD groups are included. The left panel uses 10-mV histogram bins; the right panel shows the empirical cumulative distribution.
 
 Scope: all catalysts in the current Figure 1 extraction, not only the ICP-eligible ML cohort. Measurements with matching audited precursor recipes are pooled under ordinary catalyst names, each counted once.
 
-75 single-crossing groups have undefined SD and are excluded, not assigned zero. 248 groups have no accepted eta10 crossing.
+76 single-crossing groups have undefined SD and are excluded, not assigned zero. 248 groups have no accepted eta10 crossing.
 
 Rising-point and nearest-point estimates, scan-limit bounds and no-result placeholders are excluded from numerical eta10 SDs. Samples with mixed statuses contribute their accepted crossings only; excluded-status counts are retained in the sample table.
 

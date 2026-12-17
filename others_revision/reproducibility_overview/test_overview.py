@@ -43,9 +43,9 @@ class OverviewTests(unittest.TestCase):
 
     def test_no_fake_or_duplicate_coordinates(self):
         self.assertEqual(len(self.rows), len({row['sample'] for row in self.rows}))
-        self.assertEqual(len(self.rows), 358)
+        self.assertEqual(len(self.rows), 357)
         self.assertTrue(all(row['plot_location'] == 'main' for row in self.rows))
-        self.assertEqual(self.counts, {'both': 97, 'potential_only': 255, 'HD_only': 6})
+        self.assertEqual(self.counts, {'both': 97, 'potential_only': 254, 'HD_only': 6})
 
     def test_all_audited_recipes_pool_individual_values(self):
         evidence = json.loads((HERE / 'recipe_evidence.json').read_text(encoding='utf-8'))

@@ -24,14 +24,20 @@ def eta_targets(data):
     np.testing.assert_allclose(rebuilt['mean'], valid.eta10_mean_mV, atol=1e-10)
     np.testing.assert_allclose(rebuilt['std'], valid.eta10_SD_mV, atol=1e-10, equal_nan=True)
     np.testing.assert_array_equal(rebuilt['size'], valid.n_eta10)
-    original = curves.loc[curves.source_relative_path.eq('LSV/' + curves.source_sample + '.txt')].copy()
+    # A primary acquisition can be archived under a dated batch, not just LSV/.
+    inventory = pd.read_csv(ROOT / 'inputs/electrochemical/source_inventory.csv')
+    lsv = inventory.loc[inventory.snapshot.str.contains('/LSV/', regex=False)]
+    primary = lsv.set_index(lsv.snapshot.str.split('/').str[-1].str.removesuffix('.txt')).sha256
+    assert len(primary) == 560 and primary.index.is_unique and primary.is_unique
+    original = curves.loc[curves.sha256.eq(curves['sample'].map(primary))].copy()
     for e in pd.read_csv(folder / 'numeric_equivalents.csv').itertuples():
         assert e.sample in ['Ag-Ce', 'Mo-Mg']
+        assert primary.loc[e.sample] == e.original_sha256
         assert e.max_potential_difference == e.max_current_difference == 0
         row = curves.loc[curves['sample'].eq(e.sample) & curves.sha256.eq(e.retained_sha256)]
         assert len(row) == 1 and row.area_cm2.iloc[0] == 2
         original = pd.concat([original, row], ignore_index=True)
-    assert original['sample'].is_unique
+    assert original['sample'].is_unique and set(original['sample']) == set(primary.index)
     original = original.set_index('sample')
     initial = data.loc[data.cohort.eq('initial')]
     audit = initial[['sample']].reset_index(drop=True)
@@ -118,5 +124,5 @@ def prepare(config, output=None):
              eta10_matched=298, eta10_crossings=int(targets.loc[targets.included, 'n_accepted'].sum()),
              jobs=len(jobs), all_outer_and_inner_memberships_match=True,
              ec_unshifted_source='hd_icp / stratified_random / without_bo',
-             bo_references_in_models=False, paired_electrochemical_inputs_unchanged=True))
+             bo_references_in_models=False, paired_electrochemical_inputs_verified=True))
     return jobs

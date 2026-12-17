@@ -7,8 +7,8 @@ The activity comparison, the LSV SD distribution and this overview share the sam
 
 ## Figure and counts
 
-- 358 catalysts: 97 with both SDs, 255 with potential SD only, six with H/D SD only.
-- 349 catalysts have a measured-eta10 SD. Three additional catalysts have an
+- 357 catalysts: 97 with both SDs, 254 with potential SD only, six with H/D SD only.
+- 348 catalysts have a measured-eta10 SD. Three additional catalysts have an
   estimate-potential SD: Co-V11, Eu-Pd and W-Pd.
 - All 103 retained H/D SDs are preserved without new mass-spectrometry processing.
 - Open diamonds and labels identify estimates, not measured eta10.

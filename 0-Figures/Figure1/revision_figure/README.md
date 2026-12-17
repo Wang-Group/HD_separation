@@ -1,6 +1,6 @@
 # LSV Extraction and Activity Statistics
 
-The same rules apply to all 1,583 initial and repeated LSV curves in
+The same rules apply to all 1,582 initial and repeated LSV curves in
 `../../../hd_separation_ml/data_extraction/all_data/LSV_repeat/`. The manifest
 identifies each raw TXT by curve ID, SHA256, sample and electrode-area metadata.
 Extraction never modifies raw files.
@@ -38,7 +38,7 @@ file hash and raw coordinates are checked; the exception cannot override a scan 
 
 | Status | Curves | Adopted quantity |
 | --- | ---: | --- |
-| `eta10_crossing` | 1,105 | `eta10_mV` |
+| `eta10_crossing` | 1,104 | `eta10_mV` |
 | `rising_point` | 64 | Rising-point potential and actual current density |
 | `nearest_point_estimate` | 7 | Nearest-point potential and actual current density |
 | `scan_limit` | 382 | Measurement boundary and reason |
@@ -54,7 +54,7 @@ Sample means and sample SDs (`ddof=1`) use crossings only. SD is blank for fewer
 than two crossings. Means and SDs are not capped. `lsv_plot_data.py` pools audited
 recipe-equivalent labels once; the evidence is in
 `../../../others_revision/reproducibility_overview/recipe_evidence.json`.
-After pooling, 424 catalysts have a crossing mean and 349 have a crossing SD.
+After pooling, 424 catalysts have a crossing mean and 348 have a crossing SD.
 
 ## Reproduction and Tests
 

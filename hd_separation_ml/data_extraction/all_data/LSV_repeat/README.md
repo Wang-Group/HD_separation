@@ -1,18 +1,15 @@
 # Reviewed Raw LSV Curves
 
-Local review selection, updated 2026-10-24. Not automatically approved for publication.
-
-This directory contains 1583 byte-preserved TXT files across 677
-sample/same-recipe groups: 670 original curves,
+This directory contains 1,582 byte-preserved TXT files across 677
+sample/same-recipe groups: 669 original curves,
 733 supplementary repeats, 143 historical archive curves,
 and 37 historical same-recipe reference measurements.
-On 2026-10-24, the user explicitly restored 48 previously excluded original
-curves, overriding those historical UI decisions. Other excluded repeat curves
-remain omitted. Ag-Ce and Mo-Mg retain only the numerically identical 168-archive
+The analysis includes 48 original curves restored on 2026-10-24.
+Ag-Ce and Mo-Mg retain only the numerically identical 168-archive
 versions; their original copies were not added again. Co-Fe32 retains its
 reference_Co-Fe grouping. Restoration records and the previous manifest are in
 `0-Figures/Figure1/revision_figure/restoration_20261024` at repository root.
-The 68 all-above-target curves excluded from Figure 1 ARE included here.
+The 68 all-above-target curves excluded from Figure 1 are included here.
 Figure-specific selection does not determine raw-data inclusion and must be
 applied separately downstream, without removing these raw measurements.
 

@@ -3,20 +3,13 @@
 Most LSV files in this folder follow the standard geometry convention used for
 the initial-screening and BO datasets.
 
-Three initial-screening catalysts were measured using a 2 cm^2 geometric area:
+Four initial-screening records in this directory use a 2 cm^2 geometric area:
 
 - Ag-Ce
+- Co-Ag
 - Co-V
 - Mo-Mg
 
-For these three samples, the LSV current axis should be interpreted with the
-2 cm^2 geometry in mind. When extracting the value comparable to eta10 under
-the standard 1 cm^2 convention, use the raw potential at -20 mA from the
-exported LSV curve.
-
-In other words, for these three samples:
-
-`corrected eta10 = raw eta20`
-
-The file `lsv_geometry_area_metadata.csv` records this exception in
-machine-readable form.
+For these records, -10 mA/cm^2 corresponds to -20 mA of total current.
+Use the geometric areas in `lsv_geometry_area_metadata.csv` for these LSVs.
+The separate repeatability archive provides its own per-scan manifest.

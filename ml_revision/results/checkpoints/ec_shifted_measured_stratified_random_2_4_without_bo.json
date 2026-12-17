@@ -5,7 +5,7 @@
   "fold": 4,
   "arm": "without_bo",
   "scheme": "shifted_measured",
-  "fingerprint": "f9681c80c596ae22d0df094bffb6ea7150de09968cccde460f8fe04872fc600d",
+  "fingerprint": "792a67baa43dbc4d6788ce34a3917bd491915836778b532454c1d4fdaf4d55a9",
   "fitting": [
     {
       "strategy": "correlation90",
@@ -211,7 +211,7 @@
         {
           "sample": "Co-Ag",
           "y_true": 5.694508110651534,
-          "y_pred": 8.150692155206196
+          "y_pred": 7.593874282447245
         },
         {
           "sample": "Co-In",
@@ -1341,39 +1341,39 @@
           -0.04970252421723137
         ],
         [
-          1.1562382338018917,
-          0.23699102005759087,
-          0.07387657317416635,
+          1.0952646847612437,
+          0.23287922830646463,
+          0.05900796316282175,
           0.0,
           0.0,
-          0.09770825764551003,
-          0.022594804154144922,
+          0.09423737476865819,
+          -0.00554939672303599,
           0.0,
-          0.06591561366038336,
+          0.04789500924695451,
           0.0,
-          0.011835749984124346,
-          -0.09399975069720896,
-          0.4100208479924859,
+          0.010917255020377173,
+          -0.07642625591775819,
+          0.4131659073865827,
           0.0,
-          0.017422618081793014,
+          0.013701530459676,
           0.0,
-          0.14688267036367347,
+          0.14814758497651995,
           0.0,
-          0.005077610803889224,
+          0.0020788325437130213,
           0.0,
-          0.32375204322412665,
+          0.2719011836924664,
           0.0,
-          -0.027536486222082792,
+          -0.03203880008685736,
           0.0,
-          0.0939569999308052,
-          0.06083170047684533,
-          0.24852627157285195,
+          0.08014828948214374,
+          0.05626809054789941,
+          0.21164417221252962,
           0.0,
-          0.29278039205129447,
+          0.24711449255282716,
           0.0,
-          0.13426353996205784,
+          -0.025674054720562372,
           0.0,
-          0.15339462368832585
+          0.02903236927504649
         ],
         [
           1.2630842785320822,
@@ -5263,14 +5263,14 @@
           -1.762041753639434
         ],
         [
-          3.4975623836375345,
-          3.097562383637534,
-          0.752437616362466,
-          0.762437616362466,
+          3.5802365903596405,
+          3.18023659035964,
+          0.6697634096403595,
+          0.6797634096403595,
           17.0,
           11.5,
-          0.9224376163624659,
-          2.002437616362466,
+          0.8397634096403594,
+          1.9197634096403595,
           -0.3333333333333333,
           0.3733333333333333,
           -0.23,
@@ -5283,19 +5283,19 @@
           3732.62,
           1642.27,
           1584.63,
-          3.4922528865531266,
-          0.752570353789576,
+          3.5749270932752326,
+          0.6698961470674696,
           16.926994415089396,
-          0.9367732584903659,
+          0.8540990517682594,
           -0.32395322181754693,
           -0.21951374325829545,
           1.8806636871355509,
           259.4741552264234,
           3713.9116701618004,
           1641.5049014701367,
-          -3.1199584059431755,
-          2.666629143570893,
-          -1.300437616362466
+          -0.462038977827051,
+          2.00571,
+          -1.2177634096403596
         ],
         [
           3.4249393927304257,
@@ -8526,9 +8526,9 @@
           "selected_features": [
             "work_function_element1"
           ],
-          "permutation_delta_r2": 0.14257326182628974,
-          "permutation_sd": 0.02333355554928268,
-          "mean_absolute_sum_shap": 0.38383506336558376
+          "permutation_delta_r2": 0.14884548600495212,
+          "permutation_sd": 0.022080033153868823,
+          "mean_absolute_sum_shap": 0.3832906566777209
         },
         {
           "features": [
@@ -8537,9 +8537,9 @@
           "selected_features": [
             "work_function_element2"
           ],
-          "permutation_delta_r2": 0.08345590083055592,
-          "permutation_sd": 0.01731992240252421,
-          "mean_absolute_sum_shap": 0.13861340914007056
+          "permutation_delta_r2": 0.08444252196862743,
+          "permutation_sd": 0.016536110098983904,
+          "mean_absolute_sum_shap": 0.13857669671372122
         },
         {
           "features": [
@@ -8548,9 +8548,9 @@
           "selected_features": [
             "pzc_element1"
           ],
-          "permutation_delta_r2": -0.007765240207836451,
-          "permutation_sd": 0.009674759915289705,
-          "mean_absolute_sum_shap": 0.06785076732836949
+          "permutation_delta_r2": -0.006578759529863634,
+          "permutation_sd": 0.009563252003141499,
+          "mean_absolute_sum_shap": 0.06771801188183964
         },
         {
           "features": [
@@ -8559,9 +8559,9 @@
           "selected_features": [
             "MM_bond_element2"
           ],
-          "permutation_delta_r2": 0.00827135960473872,
-          "permutation_sd": 0.0028135900547287145,
-          "mean_absolute_sum_shap": 0.06407304853736441
+          "permutation_delta_r2": 0.008466101720441084,
+          "permutation_sd": 0.0028999171981361985,
+          "mean_absolute_sum_shap": 0.06404205851167823
         },
         {
           "features": [
@@ -8570,9 +8570,9 @@
           "selected_features": [
             "E_std_element1"
           ],
-          "permutation_delta_r2": 0.03420349835969212,
-          "permutation_sd": 0.0059898372218640085,
-          "mean_absolute_sum_shap": 0.06322549245690887
+          "permutation_delta_r2": 0.03550096690374475,
+          "permutation_sd": 0.005695051057638027,
+          "mean_absolute_sum_shap": 0.06307330131913111
         },
         {
           "features": [
@@ -8581,9 +8581,9 @@
           "selected_features": [
             "FE_ads_avg_element1"
           ],
-          "permutation_delta_r2": 0.004320733312949949,
-          "permutation_sd": 0.005491680017187685,
-          "mean_absolute_sum_shap": 0.03588045184847537
+          "permutation_delta_r2": 0.005482931639089575,
+          "permutation_sd": 0.00519025482038387,
+          "mean_absolute_sum_shap": 0.035719553594784036
         },
         {
           "features": [
@@ -8592,9 +8592,9 @@
           "selected_features": [
             "delta_EOH_element1"
           ],
-          "permutation_delta_r2": 0.0025155397772626507,
-          "permutation_sd": 0.0007198189081630169,
-          "mean_absolute_sum_shap": 0.012185377466439527
+          "permutation_delta_r2": 0.0028039507419790857,
+          "permutation_sd": 0.0007578176908171667,
+          "mean_absolute_sum_shap": 0.012177176618548927
         },
         {
           "features": [
@@ -8603,9 +8603,9 @@
           "selected_features": [
             "delta_EOH_element2"
           ],
-          "permutation_delta_r2": 0.015208304785096877,
-          "permutation_sd": 0.002582430560039204,
-          "mean_absolute_sum_shap": 0.025871190151768832
+          "permutation_delta_r2": 0.01398101374267321,
+          "permutation_sd": 0.002141744442010767,
+          "mean_absolute_sum_shap": 0.02571428394838088
         },
         {
           "features": [
@@ -8614,9 +8614,9 @@
           "selected_features": [
             "electronegativity_element1"
           ],
-          "permutation_delta_r2": 0.03674460538041556,
-          "permutation_sd": 0.012344314538817848,
-          "mean_absolute_sum_shap": 0.15751738788643488
+          "permutation_delta_r2": 0.03887839172520337,
+          "permutation_sd": 0.01294190737900213,
+          "mean_absolute_sum_shap": 0.15754546877388217
         },
         {
           "features": [
@@ -8625,9 +8625,9 @@
           "selected_features": [
             "MH_bond_kJ_element1"
           ],
-          "permutation_delta_r2": 0.012976453779269936,
-          "permutation_sd": 0.004181811334608509,
-          "mean_absolute_sum_shap": 0.05389629398802238
+          "permutation_delta_r2": 0.013117100032411455,
+          "permutation_sd": 0.004519763354392644,
+          "mean_absolute_sum_shap": 0.05386306999139633
         },
         {
           "features": [
@@ -8636,9 +8636,9 @@
           "selected_features": [
             "Frequency_OH_element1"
           ],
-          "permutation_delta_r2": 0.015776725162474727,
-          "permutation_sd": 0.01193462021865737,
-          "mean_absolute_sum_shap": 0.08291947565021471
+          "permutation_delta_r2": 0.01737328986822855,
+          "permutation_sd": 0.011577912931593317,
+          "mean_absolute_sum_shap": 0.08293076953068655
         },
         {
           "features": [
@@ -8647,9 +8647,9 @@
           "selected_features": [
             "Frequency_H_element1"
           ],
-          "permutation_delta_r2": 0.004537094490787667,
-          "permutation_sd": 0.002061843098912647,
-          "mean_absolute_sum_shap": 0.018487087657562018
+          "permutation_delta_r2": 0.004729601487467491,
+          "permutation_sd": 0.0019426622792770379,
+          "mean_absolute_sum_shap": 0.018460312851667587
         },
         {
           "features": [
@@ -8658,9 +8658,9 @@
           "selected_features": [
             "icp_weighted_work_function"
           ],
-          "permutation_delta_r2": 0.002150078483323301,
-          "permutation_sd": 0.015484446651022384,
-          "mean_absolute_sum_shap": 0.10064288176451133
+          "permutation_delta_r2": 0.0058343364496139475,
+          "permutation_sd": 0.013227114248034359,
+          "mean_absolute_sum_shap": 0.10017992766155007
         },
         {
           "features": [
@@ -8669,9 +8669,9 @@
           "selected_features": [
             "icp_weighted_MM_bond"
           ],
-          "permutation_delta_r2": 0.008976904666396203,
-          "permutation_sd": 0.003488794250050856,
-          "mean_absolute_sum_shap": 0.038036580709550495
+          "permutation_delta_r2": 0.009721855730738166,
+          "permutation_sd": 0.003262743938920615,
+          "mean_absolute_sum_shap": 0.03807677994048598
         },
         {
           "features": [
@@ -8680,9 +8680,9 @@
           "selected_features": [
             "icp_weighted_FE_ads_avg"
           ],
-          "permutation_delta_r2": -0.003727457603803179,
-          "permutation_sd": 0.008951069526153984,
-          "mean_absolute_sum_shap": 0.049521707880559415
+          "permutation_delta_r2": -0.0015680530543659987,
+          "permutation_sd": 0.008993683845927225,
+          "mean_absolute_sum_shap": 0.049398415822982086
         },
         {
           "features": [
@@ -8691,9 +8691,9 @@
           "selected_features": [
             "icp_weighted_delta_EOH"
           ],
-          "permutation_delta_r2": 0.013338263309647611,
-          "permutation_sd": 0.007889220210159793,
-          "mean_absolute_sum_shap": 0.03470480178097501
+          "permutation_delta_r2": 0.014438695254663727,
+          "permutation_sd": 0.0077117854684514335,
+          "mean_absolute_sum_shap": 0.034664055263752276
         },
         {
           "features": [
@@ -8702,9 +8702,9 @@
           "selected_features": [
             "icp_weighted_electronegativity"
           ],
-          "permutation_delta_r2": 0.011126059929276056,
-          "permutation_sd": 0.008921616792685508,
-          "mean_absolute_sum_shap": 0.10645400495540422
+          "permutation_delta_r2": 0.014788420259689844,
+          "permutation_sd": 0.008902474692995281,
+          "mean_absolute_sum_shap": 0.10612470049682991
         },
         {
           "features": [
@@ -8713,9 +8713,9 @@
           "selected_features": [
             "icp_weighted_Frequency_OH"
           ],
-          "permutation_delta_r2": 0.07988192849759054,
-          "permutation_sd": 0.02368437982022677,
-          "mean_absolute_sum_shap": 0.1543081415404877
+          "permutation_delta_r2": 0.08317092673364537,
+          "permutation_sd": 0.026302763155573092,
+          "mean_absolute_sum_shap": 0.15390041029496565
         },
         {
           "features": [
@@ -8724,9 +8724,9 @@
           "selected_features": [
             "I_raw"
           ],
-          "permutation_delta_r2": 0.0474425640845829,
-          "permutation_sd": 0.02034802898311774,
-          "mean_absolute_sum_shap": 0.10846844502728491
+          "permutation_delta_r2": 0.048904053905219194,
+          "permutation_sd": 0.02031369717275524,
+          "mean_absolute_sum_shap": 0.10749889605191441
         },
         {
           "features": [
@@ -8735,9 +8735,9 @@
           "selected_features": [
             "E_IR_corrected_final"
           ],
-          "permutation_delta_r2": 0.0033043505736099653,
-          "permutation_sd": 0.016694009851920072,
-          "mean_absolute_sum_shap": 0.0932507950942306
+          "permutation_delta_r2": 0.008176327488617829,
+          "permutation_sd": 0.01667581696808265,
+          "mean_absolute_sum_shap": 0.09214041782268347
         }
       ],
       "correlated_pairs": [
@@ -9021,7 +9021,7 @@
         {
           "sample": "Co-Ag",
           "y_true": 5.694508110651534,
-          "y_pred": 7.488368810505996
+          "y_pred": 7.023972894408842
         },
         {
           "sample": "Co-In",
@@ -10151,39 +10151,39 @@
           -0.09231196664545957
         ],
         [
-          0.41734735681370655,
-          0.10264598084837107,
-          0.07361543544934696,
-          0.0385809822487646,
-          0.05105903469608586,
-          0.031710516950419224,
-          0.03390987157662261,
-          -0.11483040892940068,
-          0.14885710097062974,
-          0.02745013261718102,
-          0.12515119768369076,
-          -0.04665715258925674,
-          0.288383799238423,
-          -0.002114030682811392,
-          0.15309028351756496,
-          -0.01649850801631005,
-          0.06738716152865193,
-          -0.00013717181333474312,
-          0.050269797509437664,
-          0.008577105141473139,
-          0.28308746894521397,
-          0.01601391735556532,
-          0.024203862112202785,
-          0.013989249817956769,
-          0.1381997683529087,
-          0.10051817951683392,
-          0.24488381583941532,
-          0.047686936136178346,
-          0.0880719629075086,
-          0.03642212946171688,
-          0.14627658607335,
-          0.004273656222652516,
-          0.1867839715057184
+          0.37451487812702816,
+          0.11282430605361281,
+          0.06406987373603017,
+          0.06378697023851751,
+          0.051276278945445904,
+          0.02508560151963487,
+          0.024722141577106206,
+          -0.10252959287201843,
+          0.1261232654030581,
+          0.022104518635683273,
+          0.10564448416544214,
+          -0.03497866669199827,
+          0.2841814327560942,
+          -0.0018196105224686588,
+          0.14234830109247865,
+          -0.009772331303325011,
+          0.0591733906730522,
+          -0.003636898610078634,
+          0.0428567358760476,
+          0.009473093059762131,
+          0.264496007125203,
+          0.004413267700557056,
+          0.016457239297472396,
+          0.0289135956241878,
+          0.1114003302233001,
+          0.09708898956025673,
+          0.22368050128621805,
+          0.04355712295944227,
+          0.08026298317507725,
+          0.032295801151597484,
+          -0.14829609530956395,
+          0.024192638166004636,
+          0.1699035200904544
         ],
         [
           0.4628909724784247,
@@ -14073,14 +14073,14 @@
           -1.762041753639434
         ],
         [
-          3.4975623836375345,
-          3.097562383637534,
-          0.752437616362466,
-          0.762437616362466,
+          3.5802365903596405,
+          3.18023659035964,
+          0.6697634096403595,
+          0.6797634096403595,
           17.0,
           11.5,
-          0.9224376163624659,
-          2.002437616362466,
+          0.8397634096403594,
+          1.9197634096403595,
           -0.3333333333333333,
           0.3733333333333333,
           -0.23,
@@ -14093,19 +14093,19 @@
           3732.62,
           1642.27,
           1584.63,
-          3.4922528865531266,
-          0.752570353789576,
+          3.5749270932752326,
+          0.6698961470674696,
           16.926994415089396,
-          0.9367732584903659,
+          0.8540990517682594,
           -0.32395322181754693,
           -0.21951374325829545,
           1.8806636871355509,
           259.4741552264234,
           3713.9116701618004,
           1641.5049014701367,
-          -3.1199584059431755,
-          2.666629143570893,
-          -1.300437616362466
+          -0.462038977827051,
+          2.00571,
+          -1.2177634096403596
         ],
         [
           3.4249393927304257,
@@ -17336,9 +17336,9 @@
           "selected_features": [
             "work_function_element1"
           ],
-          "permutation_delta_r2": 0.020011750307476747,
-          "permutation_sd": 0.008857872153148882,
-          "mean_absolute_sum_shap": 0.15512385025086847
+          "permutation_delta_r2": 0.02282631610689381,
+          "permutation_sd": 0.008373499340450001,
+          "mean_absolute_sum_shap": 0.1547414174054517
         },
         {
           "features": [
@@ -17347,9 +17347,9 @@
           "selected_features": [
             "work_function_element2"
           ],
-          "permutation_delta_r2": 0.015033637066079917,
-          "permutation_sd": 0.006341730643019556,
-          "mean_absolute_sum_shap": 0.05100541509129191
+          "permutation_delta_r2": 0.015131363984750689,
+          "permutation_sd": 0.006333757453893212,
+          "mean_absolute_sum_shap": 0.051096292994910135
         },
         {
           "features": [
@@ -17358,9 +17358,9 @@
           "selected_features": [
             "pzc_element1"
           ],
-          "permutation_delta_r2": -0.006311348872104795,
-          "permutation_sd": 0.0059982330580811245,
-          "mean_absolute_sum_shap": 0.05482150672192452
+          "permutation_delta_r2": -0.005690056241723732,
+          "permutation_sd": 0.00584880164646069,
+          "mean_absolute_sum_shap": 0.05473627849234133
         },
         {
           "features": [
@@ -17369,9 +17369,9 @@
           "selected_features": [
             "pzc_element2"
           ],
-          "permutation_delta_r2": 0.00878586934318291,
-          "permutation_sd": 0.00582755426538456,
-          "mean_absolute_sum_shap": 0.041677379413245216
+          "permutation_delta_r2": 0.00873565615640351,
+          "permutation_sd": 0.005787360440994942,
+          "mean_absolute_sum_shap": 0.04190243287743943
         },
         {
           "features": [
@@ -17380,9 +17380,9 @@
           "selected_features": [
             "MM_bond_element1"
           ],
-          "permutation_delta_r2": -0.0013393344001129768,
-          "permutation_sd": 0.0019930288064751236,
-          "mean_absolute_sum_shap": 0.017379642024175912
+          "permutation_delta_r2": -0.0010739311034269883,
+          "permutation_sd": 0.0019072220847367557,
+          "mean_absolute_sum_shap": 0.01738158170497377
         },
         {
           "features": [
@@ -17391,9 +17391,9 @@
           "selected_features": [
             "MM_bond_element2"
           ],
-          "permutation_delta_r2": 0.005895594778324553,
-          "permutation_sd": 0.004338855783532136,
-          "mean_absolute_sum_shap": 0.02464389307746495
+          "permutation_delta_r2": 0.006132974239057483,
+          "permutation_sd": 0.004286728570794911,
+          "mean_absolute_sum_shap": 0.024584742046832947
         },
         {
           "features": [
@@ -17402,9 +17402,9 @@
           "selected_features": [
             "E_std_element1"
           ],
-          "permutation_delta_r2": 0.009175999566545995,
-          "permutation_sd": 0.008185930418823649,
-          "mean_absolute_sum_shap": 0.028011390744219676
+          "permutation_delta_r2": 0.009498428685949942,
+          "permutation_sd": 0.008210924939911199,
+          "mean_absolute_sum_shap": 0.027929357440652565
         },
         {
           "features": [
@@ -17415,9 +17415,9 @@
             "E_std_element2",
             "electronegativity_element2"
           ],
-          "permutation_delta_r2": 0.019386480135805656,
-          "permutation_sd": 0.004173517834372364,
-          "mean_absolute_sum_shap": 0.037534608735519205
+          "permutation_delta_r2": 0.018421076142375824,
+          "permutation_sd": 0.003555536135984878,
+          "mean_absolute_sum_shap": 0.03742215126928951
         },
         {
           "features": [
@@ -17426,9 +17426,9 @@
           "selected_features": [
             "FE_ads_avg_element1"
           ],
-          "permutation_delta_r2": 0.016278161819343197,
-          "permutation_sd": 0.005557098128770337,
-          "mean_absolute_sum_shap": 0.07807513447806975
+          "permutation_delta_r2": 0.01749676484805186,
+          "permutation_sd": 0.005685988554790375,
+          "mean_absolute_sum_shap": 0.0778721538033593
         },
         {
           "features": [
@@ -17437,9 +17437,9 @@
           "selected_features": [
             "FE_ads_avg_element2"
           ],
-          "permutation_delta_r2": 0.0007592331073563381,
-          "permutation_sd": 0.001949524887328681,
-          "mean_absolute_sum_shap": 0.009914065823103339
+          "permutation_delta_r2": 0.001015369285783022,
+          "permutation_sd": 0.0018937788675923517,
+          "mean_absolute_sum_shap": 0.009866337126839967
         },
         {
           "features": [
@@ -17448,9 +17448,9 @@
           "selected_features": [
             "delta_EOH_element1"
           ],
-          "permutation_delta_r2": 0.017250454456016605,
-          "permutation_sd": 0.005979790555299296,
-          "mean_absolute_sum_shap": 0.04628612045948197
+          "permutation_delta_r2": 0.018515517964357235,
+          "permutation_sd": 0.005993052735159837,
+          "mean_absolute_sum_shap": 0.046111953374497604
         },
         {
           "features": [
@@ -17459,9 +17459,9 @@
           "selected_features": [
             "delta_EOH_element2"
           ],
-          "permutation_delta_r2": 0.010540900130544754,
-          "permutation_sd": 0.0018579300808284093,
-          "mean_absolute_sum_shap": 0.017662083595751034
+          "permutation_delta_r2": 0.010006104449191736,
+          "permutation_sd": 0.0017818425473525954,
+          "mean_absolute_sum_shap": 0.0175578114002398
         },
         {
           "features": [
@@ -17470,9 +17470,9 @@
           "selected_features": [
             "electronegativity_element1"
           ],
-          "permutation_delta_r2": 0.0317457612886252,
-          "permutation_sd": 0.014543135716179977,
-          "mean_absolute_sum_shap": 0.13308800674963697
+          "permutation_delta_r2": 0.033390215847376704,
+          "permutation_sd": 0.01435225036004145,
+          "mean_absolute_sum_shap": 0.13305048562033045
         },
         {
           "features": [
@@ -17481,9 +17481,9 @@
           "selected_features": [
             "MH_bond_kJ_element1"
           ],
-          "permutation_delta_r2": 0.030300972066258904,
-          "permutation_sd": 0.01054941619474868,
-          "mean_absolute_sum_shap": 0.1004658233323693
+          "permutation_delta_r2": 0.031436251341343466,
+          "permutation_sd": 0.010648318464983595,
+          "mean_absolute_sum_shap": 0.10036991277500247
         },
         {
           "features": [
@@ -17492,9 +17492,9 @@
           "selected_features": [
             "MH_bond_kJ_element2"
           ],
-          "permutation_delta_r2": 0.0028282241854624126,
-          "permutation_sd": 0.001697964245925453,
-          "mean_absolute_sum_shap": 0.009064205594086603
+          "permutation_delta_r2": 0.002313830276153955,
+          "permutation_sd": 0.0017019280409561082,
+          "mean_absolute_sum_shap": 0.009004150444863523
         },
         {
           "features": [
@@ -17503,9 +17503,9 @@
           "selected_features": [
             "Frequency_OH_element1"
           ],
-          "permutation_delta_r2": 0.0196337053969592,
-          "permutation_sd": 0.00755522810128678,
-          "mean_absolute_sum_shap": 0.04952343190040703
+          "permutation_delta_r2": 0.020024042402355047,
+          "permutation_sd": 0.00793151448733493,
+          "mean_absolute_sum_shap": 0.04945009466062489
         },
         {
           "features": [
@@ -17514,9 +17514,9 @@
           "selected_features": [
             "Frequency_OH_element2"
           ],
-          "permutation_delta_r2": 0.0005993577573450495,
-          "permutation_sd": 0.0012038699896027717,
-          "mean_absolute_sum_shap": 0.008218313642792224
+          "permutation_delta_r2": 0.000811334399275682,
+          "permutation_sd": 0.0011826978277833953,
+          "mean_absolute_sum_shap": 0.008249561203477435
         },
         {
           "features": [
@@ -17525,9 +17525,9 @@
           "selected_features": [
             "Frequency_H_element1"
           ],
-          "permutation_delta_r2": 0.010398758863792212,
-          "permutation_sd": 0.004668367133381254,
-          "mean_absolute_sum_shap": 0.020181647393644135
+          "permutation_delta_r2": 0.010854217177769116,
+          "permutation_sd": 0.004384342699804806,
+          "mean_absolute_sum_shap": 0.02011545934334601
         },
         {
           "features": [
@@ -17536,9 +17536,9 @@
           "selected_features": [
             "Frequency_H_element2"
           ],
-          "permutation_delta_r2": 0.0007799323330150821,
-          "permutation_sd": 0.002261151917637712,
-          "mean_absolute_sum_shap": 0.011361117334735918
+          "permutation_delta_r2": 0.000717613216462165,
+          "permutation_sd": 0.002245411986728186,
+          "mean_absolute_sum_shap": 0.011369117226863497
         },
         {
           "features": [
@@ -17547,9 +17547,9 @@
           "selected_features": [
             "icp_weighted_work_function"
           ],
-          "permutation_delta_r2": 0.011130866771589504,
-          "permutation_sd": 0.012308127600254168,
-          "mean_absolute_sum_shap": 0.12530391369176827
+          "permutation_delta_r2": 0.013242859024564915,
+          "permutation_sd": 0.01198865209642848,
+          "mean_absolute_sum_shap": 0.12513791849694675
         },
         {
           "features": [
@@ -17558,9 +17558,9 @@
           "selected_features": [
             "icp_weighted_pzc"
           ],
-          "permutation_delta_r2": -0.0017057866097880635,
-          "permutation_sd": 0.0030270024287813065,
-          "mean_absolute_sum_shap": 0.021003587686809877
+          "permutation_delta_r2": -0.001302013809577448,
+          "permutation_sd": 0.0031409972396247887,
+          "mean_absolute_sum_shap": 0.020900010457747305
         },
         {
           "features": [
@@ -17569,9 +17569,9 @@
           "selected_features": [
             "icp_weighted_MM_bond"
           ],
-          "permutation_delta_r2": 0.00498844241747333,
-          "permutation_sd": 0.004187276726940455,
-          "mean_absolute_sum_shap": 0.015018547960977385
+          "permutation_delta_r2": 0.005119307885272146,
+          "permutation_sd": 0.004168627750329732,
+          "mean_absolute_sum_shap": 0.014949381685845864
         },
         {
           "features": [
@@ -17580,9 +17580,9 @@
           "selected_features": [
             "icp_weighted_E_std"
           ],
-          "permutation_delta_r2": 0.0008358053911596667,
-          "permutation_sd": 0.0030354981556661967,
-          "mean_absolute_sum_shap": 0.018528141779235476
+          "permutation_delta_r2": 0.0005191391422876069,
+          "permutation_sd": 0.0030514624941859344,
+          "mean_absolute_sum_shap": 0.01866139486679111
         },
         {
           "features": [
@@ -17591,9 +17591,9 @@
           "selected_features": [
             "icp_weighted_FE_ads_avg"
           ],
-          "permutation_delta_r2": -0.005733266007748255,
-          "permutation_sd": 0.0018192102670720332,
-          "mean_absolute_sum_shap": 0.060974460489823544
+          "permutation_delta_r2": -0.004088051079921226,
+          "permutation_sd": 0.001766041148673096,
+          "mean_absolute_sum_shap": 0.06073517979223776
         },
         {
           "features": [
@@ -17602,9 +17602,9 @@
           "selected_features": [
             "icp_weighted_delta_EOH"
           ],
-          "permutation_delta_r2": 0.011477473129077497,
-          "permutation_sd": 0.0020601826007069926,
-          "mean_absolute_sum_shap": 0.028484915730274427
+          "permutation_delta_r2": 0.01200643099932407,
+          "permutation_sd": 0.0023263676685704843,
+          "mean_absolute_sum_shap": 0.028454297962804995
         },
         {
           "features": [
@@ -17613,9 +17613,9 @@
           "selected_features": [
             "icp_weighted_electronegativity"
           ],
-          "permutation_delta_r2": 0.02215835161174881,
-          "permutation_sd": 0.010283405362626737,
-          "mean_absolute_sum_shap": 0.11075251897056994
+          "permutation_delta_r2": 0.02328328755837076,
+          "permutation_sd": 0.009507949226345477,
+          "mean_absolute_sum_shap": 0.11056320366205925
         },
         {
           "features": [
@@ -17624,9 +17624,9 @@
           "selected_features": [
             "icp_weighted_MH_bond_kJ"
           ],
-          "permutation_delta_r2": 0.0045572060086646006,
-          "permutation_sd": 0.004960035381672317,
-          "mean_absolute_sum_shap": 0.03365540448520164
+          "permutation_delta_r2": 0.004832641867259921,
+          "permutation_sd": 0.004691852843592797,
+          "mean_absolute_sum_shap": 0.033618531153266504
         },
         {
           "features": [
@@ -17635,9 +17635,9 @@
           "selected_features": [
             "icp_weighted_Frequency_OH"
           ],
-          "permutation_delta_r2": 0.013729705999163466,
-          "permutation_sd": 0.013065789435065263,
-          "mean_absolute_sum_shap": 0.049454954731614646
+          "permutation_delta_r2": 0.014147690985622663,
+          "permutation_sd": 0.01347739545373731,
+          "mean_absolute_sum_shap": 0.04938523169828936
         },
         {
           "features": [
@@ -17646,9 +17646,9 @@
           "selected_features": [
             "icp_weighted_Frequency_H"
           ],
-          "permutation_delta_r2": 0.005236287547836831,
-          "permutation_sd": 0.0033303658728182518,
-          "mean_absolute_sum_shap": 0.012536759506524988
+          "permutation_delta_r2": 0.005543859993930056,
+          "permutation_sd": 0.003228642146549127,
+          "mean_absolute_sum_shap": 0.012499917289470351
         },
         {
           "features": [
@@ -17657,9 +17657,9 @@
           "selected_features": [
             "I_raw"
           ],
-          "permutation_delta_r2": 0.016887102371177944,
-          "permutation_sd": 0.005771852194159687,
-          "mean_absolute_sum_shap": 0.09073017154062835
+          "permutation_delta_r2": 0.02003273221530099,
+          "permutation_sd": 0.005788663028036168,
+          "mean_absolute_sum_shap": 0.09074820287309453
         },
         {
           "features": [
@@ -17668,9 +17668,9 @@
           "selected_features": [
             "Rs_from_EIS"
           ],
-          "permutation_delta_r2": 0.003826971312571239,
-          "permutation_sd": 0.001938027697091554,
-          "mean_absolute_sum_shap": 0.020114721098801573
+          "permutation_delta_r2": 0.003779614610156913,
+          "permutation_sd": 0.0019412707682130174,
+          "mean_absolute_sum_shap": 0.020292569151867217
         },
         {
           "features": [
@@ -17679,9 +17679,9 @@
           "selected_features": [
             "E_IR_corrected_final"
           ],
-          "permutation_delta_r2": -0.00014853973730843303,
-          "permutation_sd": 0.0038031530736222594,
-          "mean_absolute_sum_shap": 0.10406746888432904
+          "permutation_delta_r2": 0.0011338200035532963,
+          "permutation_sd": 0.003757106693531783,
+          "mean_absolute_sum_shap": 0.10391675056812132
         }
       ],
       "correlated_pairs": [
@@ -17802,5 +17802,5 @@
       ]
     }
   ],
-  "elapsed_seconds": 70.88143440010026
+  "elapsed_seconds": 81.85181240038946
 }

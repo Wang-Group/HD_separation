@@ -5,12 +5,12 @@ the single documented Co-Ce repeat4 noise exception.
 
 ## Current results
 
-- 1,583 curves retain their extraction records and 677 source sample labels.
+- 1,582 curves retain their extraction records and 677 source sample labels.
 - Pooling the five audited same-recipe series gives 672 plotted catalysts.
-- 1,105 accepted crossings: 1,030 measurements in 349 catalysts with SD,
-  plus 75 catalysts with one crossing. The other 248 have no measured eta10.
-- Median SD 24.01 mV; mean SD 31.32 mV; 95th percentile 85.14 mV.
-- 221/349 (63.32%) have SD <=30 mV; 286/349 (81.95%) have SD <=50 mV.
+- 1,104 accepted crossings: 1,028 measurements in 348 catalysts with SD,
+  plus 76 catalysts with one crossing. The other 248 have no measured eta10.
+- Median SD 23.99 mV; mean SD 31.25 mV; 95th percentile 85.27 mV.
+- 221/348 (63.51%) have SD <=30 mV; 286/348 (82.18%) have SD <=50 mV.
 - Eleven catalysts have SD >100 mV. None were removed to narrow the distribution.
 
 Means and sample SDs use uncapped crossing values and the n-1 denominator.
@@ -35,7 +35,7 @@ validates them against the extraction before the same-recipe pooling.
 - `figures/lsv_repeatability.{pdf,png,svg}`: current Arial histogram
   and empirical cumulative distribution.
 - `tables/plot_sample_statistics.csv`: current pooled plotting statistics.
-- `tables/sample_SD_distribution.csv`: the 349 measured-eta10 SDs.
+- `tables/sample_SD_distribution.csv`: the 348 measured-eta10 SDs.
 - `tables/replicate_counts.csv`, `SD_thresholds.csv`, `summary.json`: counts
   and numerical results.
 - `data/eta10_*.csv`: unchanged-identity extraction snapshots, before pooling.

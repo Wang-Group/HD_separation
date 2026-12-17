@@ -66,7 +66,14 @@ class RefitTests(unittest.TestCase):
             for c in ['included','original_only_target_mV','averaged_target_mV','n_accepted']:
                 np.testing.assert_allclose(new[c],expected.loc[new.index,c],atol=1e-10,rtol=0,equal_nan=True)
         self.assertEqual(new.included.sum(),298)
-        self.assertEqual(new.loc[new.included,'n_accepted'].sum(),711)
+        self.assertEqual(new.loc[new.included,'n_accepted'].sum(),710)
+        row = new.loc['Co-Ag']
+        self.assertTrue(row.included)
+        self.assertEqual(row.n_accepted, 1)
+        self.assertEqual(row.original_area_cm2, 2)
+        self.assertTrue(pd.isna(row.experimental_SD_mV))
+        self.assertAlmostEqual(row.original_eta10_mV, 327.3477182770665)
+        self.assertEqual(row.original_eta10_mV, row.averaged_eta10_mV)
 
     def test_eta_folds_match_between_targets(self):
         for df in memberships([j for j in self.jobs if j['workflow']=='eta10']):

@@ -15,10 +15,12 @@ class PlotDataTests(unittest.TestCase):
         cls.overview = pd.read_csv(REPO/'others_revision/reproducibility_overview/overview_points.csv').set_index('sample')
 
     def test_curve_counts_and_means(self):
-        self.assertEqual(len(self.curves), 1583)
+        self.assertEqual(len(self.curves), 1582)
         self.assertEqual(len(self.stats), 672)
-        self.assertEqual(int(self.stats.n_eta10.sum()), 1105)
-        self.assertEqual(int(self.stats.n_eta10.ge(2).sum()), 349)
+        self.assertEqual(int(self.stats.n_eta10.sum()), 1104)
+        self.assertEqual(int(self.stats.n_eta10.ge(2).sum()), 348)
+        self.assertEqual(self.stats.loc['Co-Ag', 'n_eta10'], 1)
+        self.assertTrue(pd.isna(self.stats.loc['Co-Ag', 'eta10_SD_mV']))
         self.assertEqual(int(self.stats.n_estimates.sum()), 71)
         self.assertEqual(int(self.stats.n_scan_limit.sum()), 382)
         for sample, group in self.curves.groupby('sample'):
